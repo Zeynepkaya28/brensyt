@@ -2,7 +2,8 @@
 import { put, h, shuffle, confetti, speak, tilt } from "../core/dom.js";
 import { teddy, teddyJump } from "../core/teddy.js";
 import { state, save, addHistory } from "../core/store.js";
-import { todaySet, completeToday, learnedWords, dueWords, recordReview, isCorrect, normalize, addMistake, easeMistake, hardWords } from "../core/daily.js";
+import { todaySet, completeToday, learnedWords, dueWords, recordReview, isCorrect, normalize, addMistake, easeMistake, hardWords, currentCategory, setCategory, categoryStats } from "../core/daily.js";
+import { CATEGORIES, categoryOf } from "../langs/categories.js";
 import { canListen, listen, VOICE_ERRORS } from "../core/voice.js";
 import { ding, growl, fanfare, pop } from "../core/audio.js";
 import { familyBox } from "./family.js";
@@ -137,6 +138,19 @@ export function renderCards(root, ctx) {
   const tabs = h("div", { class: "tabs" },
     h("button", { "data-m": "today", onclick: () => show("today") }, "Bugünün kartları"), reviewTab,
     h("button", { "data-m": "hard", onclick: () => show("hard") }, "Zor kelimelerim"));
+  // Kategori seçici: yeni kelimeler ve tekrar, seçilen konuyla sınırlanır.
+  const catRow = h("div", { class: "cat-row", role: "group", "aria-label": "Kategori" });
+  const inCat = (w) => currentCategory(lang.code) === "all" || categoryOf(w, lang.code) === currentCategory(lang.code);
+  const catName = () => CATEGORIES.find((c) => c.id === currentCategory(lang.code))?.name || "";
+  function drawCats() {
+    const stats = categoryStats(lang.code), cur = currentCategory(lang.code);
+    const chip = (id, label, count) => h("button", { type: "button", class: "cat-chip" + (cur === id ? " on" : ""), "aria-pressed": String(cur === id),
+      onclick: () => { setCategory(lang.code, id); drawCats(); show(mode === "hard" ? "today" : mode); } },
+      label, count && h("small", {}, count));
+    put(catRow, chip("all", "🌟 Hepsi", ""),
+      CATEGORIES.filter((c) => stats[c.id]?.total).map((c) => chip(c.id, `${c.icon} ${c.name}`, `${stats[c.id].learned}/${stats[c.id].total}`)));
+  }
+
   const drawBadge = () => {
     const n = dueWords(lang.code).length;
     put(reviewTab, "Tekrar köşesi", n ? h("span", { class: "badge" }, String(n)) : "");
@@ -152,7 +166,12 @@ export function renderCards(root, ctx) {
 
   function showToday() {
     const set = todaySet(lang.code);
-    if (set.done) return finished("Bugünlük tamam!", "Yarın yeni kartlar seni bekliyor. İstersen eski kelimeleri tekrar et.");
+    if (set.done) return finished("Bugünlük tamam!", currentCategory(lang.code) === "all"
+      ? "Yarın yeni kartlar seni bekliyor. İstersen eski kelimeleri tekrar et."
+      : `Yarın “${catName()}” kategorisinden devam edeceksin. İstersen eski kelimeleri tekrar et.`);
+    if (!set.words.length && currentCategory(lang.code) !== "all") {
+      return finished("Bu kategori bitti!", `“${catName()}” kategorisindeki tüm kelimeleri öğrendin. Başka bir kategori seç ya da “Hepsi”ne dön.`);
+    }
     if (!set.words.length) return finished("Deste bitti!", `${lang.name} destesindeki tüm kelimeleri öğrendin. Tekrar köşesiyle taze tut.`);
     learn(box, set.words, lang, () => quiz(box, shuffle(set.words), lang, async (mistakes) => {
       const r = completeToday(lang.code);
@@ -169,12 +188,14 @@ export function renderCards(root, ctx) {
 
   // Tekrar: önce zamanı gelen kelimeler. Bilinen kelime daha geç, takılınan kelime ertesi gün yeniden gelir.
   function showReview(practice = false) {
-    const known = learnedWords(lang.code);
+    const known = learnedWords(lang.code).filter(inCat);
     if (!known.length) {
       return put(box, h("div", { class: "done-box" }, teddy(""), h("h2", {}, "Henüz tekrar edilecek kelime yok"),
-        h("p", {}, "Önce bugünün kartlarını bitir; öğrendiklerin burada birikir.")));
+        h("p", {}, currentCategory(lang.code) === "all"
+          ? "Önce bugünün kartlarını bitir; öğrendiklerin burada birikir."
+          : `“${catName()}” kategorisinde henüz öğrendiğin kelime yok. “Hepsi”ni seçebilir ya da bu kategoriden kart çalışabilirsin.`)));
     }
-    const due = dueWords(lang.code);
+    const due = dueWords(lang.code).filter(inCat);
     if (!due.length && !practice) {
       return put(box, h("div", { class: "done-box" }, teddy("wave"), h("h2", {}, "Bugünlük tekrar yok"),
         h("p", {}, "Zamanı gelen kelime kalmadı. Kelimeler unutmaya yüz tuttuğu gün burada belirir."),
@@ -222,7 +243,8 @@ export function renderCards(root, ctx) {
   }
 
   root.append(h("h1", {}, "Kart köşesi"),
-    h("p", { class: "lead" }, `Her gün ${state().quota} yeni kelime. Kartı çevir, dinle, söyle; sonra anlamını yaz.`), tabs, box);
+    h("p", { class: "lead" }, `Her gün ${state().quota} yeni kelime. Kartı çevir, dinle, söyle; sonra anlamını yaz. Bir kategori seçersen yeni kelimeler o konudan gelir.`), catRow, tabs, box);
+  drawCats();
   drawBadge();
   show("today");
 }

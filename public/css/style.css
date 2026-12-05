@@ -638,3 +638,10 @@ input:focus, select:focus, textarea:focus { border-color: var(--bear); outline: 
 /* ---------- Çocuk menüsü: gruplar ---------- */
 .kid-group { margin-bottom: 1.2rem; }
 .kid-group h2 { text-align: left; font-family: inherit; font-size: 1.25rem; margin: 1.4rem 0 .7rem; color: var(--ink); text-shadow: 1px 1px 0 #fff; }
+
+/* ---------- Kelime kategorileri ---------- */
+.cat-row { display: flex; flex-wrap: wrap; gap: .4rem; margin: .9rem 0 1rem; }
+.cat-chip { border: 1.5px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: .3em .85em; font-size: .85rem; transition: transform .12s, border-color .15s; }
+.cat-chip:hover { border-color: var(--bear); transform: translateY(-2px); }
+.cat-chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.cat-chip small { margin-left: .4em; opacity: .7; font-weight: 700; }

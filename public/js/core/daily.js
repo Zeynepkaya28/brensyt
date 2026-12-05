@@ -1,6 +1,7 @@
 // Günlük kelime mantığı: günde 5 kelime; her tamamlanan 7 günlük seride +1 (en fazla 100).
 // Tekrar mantığı (aralıklı tekrar): bilinen kelime 1, 3, 7, 14, 30 gün sonra yeniden sorulur; takılınan kelime ertesi gün gelir.
 import { LANGS } from "../langs/index.js";
+import { categoryOf } from "../langs/categories.js";
 import { state, save, dayKey, daysBetween } from "./store.js";
 
 export const MAX_QUOTA = 100;
@@ -104,6 +105,31 @@ export function buyFreeze() {
   return true;
 }
 
+// ---- Kategori: yeni kelimeler seçilen konudan gelir ("all" = hepsi) ----
+export const currentCategory = (lang) => state().category?.[lang] || "all";
+
+// Kategoriyi değiştirir. Bugünün kartları henüz bitmediyse yeni kategoriden yeniden hazırlanır.
+export function setCategory(lang, cat) {
+  const s = state();
+  s.category ??= {};
+  s.category[lang] = cat;
+  if (s.today?.sets?.[lang] && !s.today.sets[lang].done) delete s.today.sets[lang];
+  save();
+}
+
+// Kategori başına toplam ve öğrenilen kelime sayısı.
+export function categoryStats(lang) {
+  const learned = new Set(learnedSet(lang).map((x) => x.w));
+  const stats = {};
+  for (const w of deckWords(lang)) {
+    const c = categoryOf(w, lang);
+    stats[c] ??= { total: 0, learned: 0 };
+    stats[c].total++;
+    if (learned.has(w.w)) stats[c].learned++;
+  }
+  return stats;
+}
+
 export function todaySet(lang) {
   const s = state(), key = dayKey();
   if (!s.today || s.today.date !== key) s.today = { date: key, sets: {} };
@@ -111,14 +137,15 @@ export function todaySet(lang) {
     const known = new Set(learnedSet(lang).map((x) => x.w));
     const order = LEVEL_ORDER[s.level] || LEVEL_ORDER.easy;
     const rank = (x) => { const i = order.indexOf(x.level); return i < 0 ? order.length : i; };
-    const words = deckWords(lang).filter((x) => !known.has(x.w))
+    const cat = currentCategory(lang);
+    const words = deckWords(lang).filter((x) => !known.has(x.w) && (cat === "all" || categoryOf(x, lang) === cat))
       .sort((a, b) => rank(a) - rank(b)).slice(0, s.quota).map((x) => x.w);
-    s.today.sets[lang] = { words, done: false };
+    s.today.sets[lang] = { words, done: false, cat };
     save();
   }
   const set = s.today.sets[lang];
   const byWord = wordMap(lang);
-  return { done: set.done, words: set.words.map((w) => byWord.get(w)).filter(Boolean) };
+  return { done: set.done, cat: set.cat || "all", words: set.words.map((w) => byWord.get(w)).filter(Boolean) };
 }
 
 // Günün kartları bitince çağrılır. Seriyi ve günlük kelime sayısını günceller.

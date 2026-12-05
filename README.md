@@ -29,6 +29,7 @@ Anahtar olmadan çalışanlar: kartlar, tekrar, hata defteri, kelime sınavı, k
 ## Neler var
 
 **Günlük çalışma**
+- **Kelime kategorileri**: Kart köşesinin üstünde 13 kategori (insanlar, vücut, yiyecek, ev, yerler, doğa ve hayvanlar, zaman, renkler ve sayılar, fiiller, sıfatlar, soru ve selam, okul ve iş, akademik) ve her birinde kaç kelime öğrendiğin görünür. Birini seçersen yeni kelimeler ve Tekrar köşesi o konuyla sınırlanır. Kategoriler `public/js/langs/categories.js` içinde tanımlıdır.
 - **Kart köşesi**: günde 5 kelime. Kartı çevir, dinle, mikrofona söyle; sonra anlamını yaz. Doğruysa tik ve "dın"; yanlışsa ayıcık homurdanır ve aynı kartta kalırsın.
 - **Seri**: 7 günlük seri tamamlanınca günlük kelime 6 olur; her 7 günde bir artarak 100'e kadar gider. "Seri dondurma" bir günlük boşluğu affeder.
 - **Akıllı tekrar**: bilinen kelime 1, 3, 7, 14, 30 gün sonra; takılınan kelime ertesi gün yeniden gelir.
