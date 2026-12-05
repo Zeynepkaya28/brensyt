@@ -3,6 +3,21 @@ import { h, tilt } from "../core/dom.js";
 import { teddy, trackEyes } from "../core/teddy.js";
 import * as auth from "../core/auth.js";
 
+// Şifre kutusu + göster/gizle düğmesi. Düğmeye basınca kutu odağını kaybetmez.
+function passwordField(input) {
+  const eye = h("button", { type: "button", class: "eye", title: "Şifreyi göster", "aria-label": "Şifreyi göster", "aria-pressed": "false",
+    onmousedown: (e) => e.preventDefault(),
+    onclick: () => {
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      eye.textContent = show ? "🙈" : "👁️";
+      eye.title = show ? "Şifreyi gizle" : "Şifreyi göster";
+      eye.setAttribute("aria-label", eye.title);
+      eye.setAttribute("aria-pressed", String(show));
+    } }, "👁️");
+  return h("div", { class: "pass-wrap" }, input, eye);
+}
+
 const HELLOS = ["Merhaba!", "Hello!", "Hallo!", "¡Hola!", "Bonjour !", "Olá!", "Silav!", "Привет!", "你好！"];
 
 export function renderLogin(root, onAuth) {
@@ -27,7 +42,7 @@ export function renderLogin(root, onAuth) {
     onfocus: () => bear.classList.add("shy"), onblur: () => bear.classList.remove("shy"),
   });
   const nameRow = h("label", { class: "field", hidden: true }, h("span", {}, "Ad"), name);
-  const passRow = h("label", { class: "field" }, h("span", {}, "Şifre"), pass);
+  const passRow = h("label", { class: "field" }, h("span", {}, "Şifre"), passwordField(pass));
   const submit = h("button", { class: "btn wide", type: "submit" }, "Giriş yap");
   const title = h("h2", {}, "Tekrar hoş geldin");
   const hint = h("p", { class: "muted tiny", hidden: true }, "E-posta adresini yaz; kayıtlıysa şifreni yenilemen için bir bağlantı gönderelim.");
@@ -80,8 +95,10 @@ export function renderLogin(root, onAuth) {
     error, submit, forgot, switcher);
 
   // Süresi dolmuş ya da kullanılmış bir e-posta bağlantısıyla gelindiyse açıkla.
-  if (auth.linkExpired()) {
-    error.textContent = "Bağlantının süresi dolmuş ya da daha önce kullanılmış. “Şifremi unuttum” ile yenisini isteyebilirsin.";
+  const comeBackError = auth.urlError();
+  if (comeBackError) {
+    error.textContent = comeBackError;
+    auth.clearUrlError();
   }
 
   const gBox = h("div", { class: "google-box" });
@@ -134,8 +151,8 @@ export function renderRecovery(root, onDone) {
   } },
     h("h2", {}, "Yeni şifreni belirle"),
     h("p", { class: "muted tiny" }, "En az 8 karakter; harf ve rakam içermeli."),
-    h("label", { class: "field" }, h("span", {}, "Yeni şifre"), one),
-    h("label", { class: "field" }, h("span", {}, "Tekrar"), two),
+    h("label", { class: "field" }, h("span", {}, "Yeni şifre"), passwordField(one)),
+    h("label", { class: "field" }, h("span", {}, "Tekrar"), passwordField(two)),
     error, submit);
   root.append(h("section", { class: "login" },
     h("div", { class: "login-stage" }, h("div", { class: "stage-3d" }, tilt(h("div", { class: "stage-inner" }, bear), 16)), h("h1", { class: "logo-word" }, "Brensyt")),

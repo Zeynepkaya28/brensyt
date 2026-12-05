@@ -32,6 +32,25 @@ const linkProblem = /error_code=otp_expired|error=access_denied/.test(location.h
 export const isRecovery = () => cameFromRecovery;
 export const linkExpired = () => linkProblem;
 
+// Google'dan ya da e-posta bağlantısından hata ile dönüldüyse (adres çubuğunda error=...) açıklamasını Türkçe verir.
+const returned = (() => {
+  const fromHash = new URLSearchParams(location.hash.replace(/^#/, ""));
+  const fromQuery = new URLSearchParams(location.search);
+  const pick = (k) => fromHash.get(k) || fromQuery.get(k) || "";
+  return pick("error") ? { code: pick("error_code"), desc: pick("error_description") } : null;
+})();
+export function urlError() {
+  if (!returned) return "";
+  const { code, desc } = returned;
+  if (code === "otp_expired") return "Bağlantının süresi dolmuş ya da daha önce kullanılmış. “Şifremi unuttum” ile yenisini isteyebilirsin.";
+  if (code === "bad_oauth_state" || /state/i.test(desc)) return "Google girişi yarıda kaldı (oturum bilgisi eşleşmedi). Aynı sekmede “Google ile bağlan”a yeniden bas.";
+  if (/access_denied/i.test(code + desc)) return "Google girişi iptal edildi ya da bu hesaba izin verilmedi.";
+  return `Giriş tamamlanamadı: ${desc || code || "bilinmeyen hata"}`;
+}
+export function clearUrlError() {
+  if (returned && !isRecovery()) history.replaceState(null, "", location.pathname);
+}
+
 const cleanEmail = (e) => String(e).trim().toLowerCase();
 const validEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && e.length <= 254;
 const strongEnough = (p) => p.length >= 8 && /\p{L}/u.test(p) && /\d/.test(p);
