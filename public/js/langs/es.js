@@ -104,6 +104,210 @@ caliente|sıcak
 frío|soğuk
 fácil|kolay
 difícil|zor/güç
+# A2
+niña|kız çocuğu/kız
+niño|erkek çocuğu/oğlan
+cara|yüz
+oreja|kulak
+nariz|burun
+boca|ağız
+diente|diş
+pie|ayak
+sangre|kan
+pelo|saç
+dedo|parmak
+salud|sağlık
+enfermo|hasta
+médico|doktor/hekim
+dolor|ağrı
+manzana|elma
+huevo|yumurta
+queso|peynir
+arroz|pirinç/pilav
+verdura|sebze
+desayuno|kahvaltı
+almuerzo|öğle yemeği
+cena|akşam yemeği
+miel|bal
+pollo|tavuk
+sopa|çorba
+postre|tatlı
+hambriento|aç
+llave|anahtar
+teléfono|telefon
+ordenador|bilgisayar
+bolso|çanta
+bolígrafo|kalem
+papel|kağıt
+zapato|ayakkabı
+ropa|kıyafet/giysi
+luz|ışık
+jardín|bahçe
+puente|köprü
+museo|müze
+hospital|hastane
+tienda|dükkan/mağaza
+restaurante|restoran/lokanta
+hotel|otel
+aeropuerto|havaalanı
+estación|istasyon/gar
+tren|tren
+avión|uçak
+billete|bilet
+mapa|harita
+viento|rüzgar
+nube|bulut
+cielo|gökyüzü/gök
+estrella|yıldız
+río|nehir/ırmak
+lago|göl
+bosque|orman
+fuego|ateş
+tierra|toprak
+clima|hava durumu/hava
+animal|hayvan
+pájaro|kuş
+caballo|at
+vaca|inek
+oveja|koyun
+león|aslan
+oso|ayı
+ayer|dün
+ahora|şimdi
+después|sonra
+antes|önce
+siempre|her zaman
+nunca|asla/hiçbir zaman
+a veces|bazen
+temprano|erken
+tarde|geç
+fin de semana|hafta sonu
+lunes|pazartesi
+martes|salı
+miércoles|çarşamba
+jueves|perşembe
+viernes|cuma
+sábado|cumartesi
+domingo|pazar
+rojo|kırmızı
+azul|mavi
+verde|yeşil
+amarillo|sarı
+negro|siyah
+blanco|beyaz
+uno|bir
+dos|iki
+tres|üç
+cuatro|dört
+cinco|beş
+seis|altı
+siete|yedi
+ocho|sekiz
+nueve|dokuz
+diez|on
+rápido|hızlı
+lento|yavaş
+fuerte|güçlü
+débil|zayıf
+joven|genç
+rico|zengin
+pobre|fakir/yoksul
+limpio|temiz
+sucio|kirli
+lleno|dolu
+vacío|boş
+largo|uzun
+corto|kısa
+alto|yüksek
+bajo|alçak/düşük
+correcto|doğru
+incorrecto|yanlış
+cansado|yorgun
+ocupado|meşgul
+listo|hazır
+mismo|aynı
+diferente|farklı
+qué|ne
+quién|kim
+dónde|nerede
+cuándo|ne zaman
+por qué|neden/niçin
+cómo|nasıl
+sí|evet
+no|hayır
+muy|çok
+un poco|biraz
+aquí|burada
+allí|orada
+hola|merhaba
+adiós|hoşça kal/güle güle
+buenas noches|iyi geceler
+bienvenido|hoş geldin
+perdón|affedersiniz/pardon
+# B1
+correr|koşmak
+sentarse|oturmak
+estar de pie|ayakta durmak
+abrir|açmak
+cerrar|kapatmak
+empezar|başlamak
+terminar|bitirmek
+buscar|aramak
+pensar|düşünmek
+entender|anlamak
+recordar|hatırlamak
+olvidar|unutmak
+ayudar|yardım etmek
+preguntar|sormak
+llorar|ağlamak
+reír|gülmek
+cantar|şarkı söylemek
+bailar|dans etmek
+jugar|oynamak
+nadar|yüzmek
+volar|uçmak
+cocinar|pişirmek
+lavar|yıkamak
+visitar|ziyaret etmek
+viajar|seyahat etmek
+usar|kullanmak
+vender|satmak
+vivir|yaşamak
+morir|ölmek
+ganar|kazanmak
+perder|kaybetmek
+importante|önemli
+lección|ders
+examen|sınav
+palabra|kelime/sözcük
+frase|cümle
+número|sayı/rakam
+profesor|öğretmen
+estudiante|öğrenci
+oficina|ofis/büro
+salario|maaş
+reunión|toplantı
+idea|fikir
+historia|hikaye/öykü
+música|müzik
+película|film
+fútbol|futbol
+juego|oyun
+foto|fotoğraf/resim
+regalo|hediye
+vacaciones|tatil
+noticias|haber
+carta|mektup
+todos|hepsi/tüm
+algunos|bazı
+más|daha fazla/daha çok
+menos|daha az
+medio|yarım
+y|ve
+pero|ama/fakat
+o|veya/ya da
+porque|çünkü
+para|için
 `,
   idioms: [
     { p: "Estar en las nubes", lit: "Bulutlarda olmak", nat: "Aklı bir karış havada olmak" },

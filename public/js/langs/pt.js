@@ -104,6 +104,210 @@ quente|sıcak
 frio|soğuk
 fácil|kolay
 difícil|zor/güç
+# A2
+menina|kız çocuğu/kız
+menino|erkek çocuğu/oğlan
+rosto|yüz
+orelha|kulak
+nariz|burun
+boca|ağız
+dente|diş
+pé|ayak
+sangue|kan
+cabelo|saç
+dedo|parmak
+saúde|sağlık
+doente|hasta
+médico|doktor/hekim
+dor|ağrı
+maçã|elma
+ovo|yumurta
+queijo|peynir
+arroz|pirinç/pilav
+legume|sebze
+café da manhã|kahvaltı
+almoço|öğle yemeği
+jantar|akşam yemeği
+mel|bal
+frango|tavuk
+sopa|çorba
+sobremesa|tatlı
+faminto|aç
+chave|anahtar
+telefone|telefon
+computador|bilgisayar
+bolsa|çanta
+caneta|kalem
+papel|kağıt
+sapato|ayakkabı
+roupa|kıyafet/giysi
+luz|ışık
+jardim|bahçe
+ponte|köprü
+museu|müze
+hospital|hastane
+loja|dükkan/mağaza
+restaurante|restoran/lokanta
+hotel|otel
+aeroporto|havaalanı
+estação|istasyon/gar
+trem|tren
+avião|uçak
+bilhete|bilet
+mapa|harita
+vento|rüzgar
+nuvem|bulut
+céu|gökyüzü/gök
+estrela|yıldız
+rio|nehir/ırmak
+lago|göl
+floresta|orman
+fogo|ateş
+terra|toprak
+clima|hava durumu/hava
+animal|hayvan
+pássaro|kuş
+cavalo|at
+vaca|inek
+ovelha|koyun
+leão|aslan
+urso|ayı
+ontem|dün
+agora|şimdi
+depois|sonra
+antes|önce
+sempre|her zaman
+nunca|asla/hiçbir zaman
+às vezes|bazen
+cedo|erken
+tarde|geç
+fim de semana|hafta sonu
+segunda-feira|pazartesi
+terça-feira|salı
+quarta-feira|çarşamba
+quinta-feira|perşembe
+sexta-feira|cuma
+sábado|cumartesi
+domingo|pazar
+vermelho|kırmızı
+azul|mavi
+verde|yeşil
+amarelo|sarı
+preto|siyah
+branco|beyaz
+um|bir
+dois|iki
+três|üç
+quatro|dört
+cinco|beş
+seis|altı
+sete|yedi
+oito|sekiz
+nove|dokuz
+dez|on
+rápido|hızlı
+lento|yavaş
+forte|güçlü
+fraco|zayıf
+jovem|genç
+rico|zengin
+pobre|fakir/yoksul
+limpo|temiz
+sujo|kirli
+cheio|dolu
+vazio|boş
+longo|uzun
+curto|kısa
+alto|yüksek
+baixo|alçak/düşük
+correto|doğru
+errado|yanlış
+cansado|yorgun
+ocupado|meşgul
+pronto|hazır
+mesmo|aynı
+diferente|farklı
+o que|ne
+quem|kim
+onde|nerede
+quando|ne zaman
+por que|neden/niçin
+como|nasıl
+sim|evet
+não|hayır
+muito|çok
+um pouco|biraz
+aqui|burada
+lá|orada
+olá|merhaba
+tchau|hoşça kal/güle güle
+boa noite|iyi geceler
+bem-vindo|hoş geldin
+desculpa|affedersiniz/pardon
+# B1
+correr|koşmak
+sentar|oturmak
+ficar em pé|ayakta durmak
+abrir|açmak
+fechar|kapatmak
+começar|başlamak
+terminar|bitirmek
+procurar|aramak
+pensar|düşünmek
+entender|anlamak
+lembrar|hatırlamak
+esquecer|unutmak
+ajudar|yardım etmek
+perguntar|sormak
+chorar|ağlamak
+rir|gülmek
+cantar|şarkı söylemek
+dançar|dans etmek
+jogar|oynamak
+nadar|yüzmek
+voar|uçmak
+cozinhar|pişirmek
+lavar|yıkamak
+visitar|ziyaret etmek
+viajar|seyahat etmek
+usar|kullanmak
+vender|satmak
+viver|yaşamak
+morrer|ölmek
+ganhar|kazanmak
+perder|kaybetmek
+importante|önemli
+lição|ders
+exame|sınav
+palavra|kelime/sözcük
+frase|cümle
+número|sayı/rakam
+professor|öğretmen
+estudante|öğrenci
+escritório|ofis/büro
+salário|maaş
+reunião|toplantı
+ideia|fikir
+história|hikaye/öykü
+música|müzik
+filme|film
+futebol|futbol
+jogo|oyun
+foto|fotoğraf/resim
+presente|hediye
+férias|tatil
+notícias|haber
+carta|mektup
+todos|hepsi/tüm
+alguns|bazı
+mais|daha fazla/daha çok
+menos|daha az
+meio|yarım
+e|ve
+mas|ama/fakat
+ou|veya/ya da
+porque|çünkü
+para|için
 `,
   idioms: [
     { p: "Pagar o pato", lit: "Ördeğin parasını ödemek", nat: "Başkasının hatasının cezasını çekmek" },

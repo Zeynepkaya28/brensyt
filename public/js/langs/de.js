@@ -104,6 +104,210 @@ heiß|sıcak
 kalt|soğuk
 einfach|kolay
 schwierig|zor/güç
+# A2
+Mädchen|kız çocuğu/kız
+Junge|erkek çocuğu/oğlan
+Gesicht|yüz
+Ohr|kulak
+Nase|burun
+Mund|ağız
+Zahn|diş
+Fuß|ayak
+Blut|kan
+Haar|saç
+Finger|parmak
+Gesundheit|sağlık
+krank|hasta
+Arzt|doktor/hekim
+Schmerz|ağrı
+Apfel|elma
+Ei|yumurta
+Käse|peynir
+Reis|pirinç/pilav
+Gemüse|sebze
+Frühstück|kahvaltı
+Mittagessen|öğle yemeği
+Abendessen|akşam yemeği
+Honig|bal
+Huhn|tavuk
+Suppe|çorba
+Nachtisch|tatlı
+hungrig|aç
+Schlüssel|anahtar
+Telefon|telefon
+Computer|bilgisayar
+Tasche|çanta
+Stift|kalem
+Papier|kağıt
+Schuh|ayakkabı
+Kleidung|kıyafet/giysi
+Licht|ışık
+Garten|bahçe
+Brücke|köprü
+Museum|müze
+Krankenhaus|hastane
+Geschäft|dükkan/mağaza
+Restaurant|restoran/lokanta
+Hotel|otel
+Flughafen|havaalanı
+Bahnhof|istasyon/gar
+Zug|tren
+Flugzeug|uçak
+Fahrkarte|bilet
+Karte|harita
+Wind|rüzgar
+Wolke|bulut
+Himmel|gökyüzü/gök
+Stern|yıldız
+Fluss|nehir/ırmak
+See|göl
+Wald|orman
+Feuer|ateş
+Erde|toprak
+Wetter|hava durumu/hava
+Tier|hayvan
+Vogel|kuş
+Pferd|at
+Kuh|inek
+Schaf|koyun
+Löwe|aslan
+Bär|ayı
+gestern|dün
+jetzt|şimdi
+später|sonra
+vorher|önce
+immer|her zaman
+nie|asla/hiçbir zaman
+manchmal|bazen
+früh|erken
+spät|geç
+Wochenende|hafta sonu
+Montag|pazartesi
+Dienstag|salı
+Mittwoch|çarşamba
+Donnerstag|perşembe
+Freitag|cuma
+Samstag|cumartesi
+Sonntag|pazar
+rot|kırmızı
+blau|mavi
+grün|yeşil
+gelb|sarı
+schwarz|siyah
+weiß|beyaz
+eins|bir
+zwei|iki
+drei|üç
+vier|dört
+fünf|beş
+sechs|altı
+sieben|yedi
+acht|sekiz
+neun|dokuz
+zehn|on
+schnell|hızlı
+langsam|yavaş
+stark|güçlü
+schwach|zayıf
+jung|genç
+reich|zengin
+arm|fakir/yoksul
+sauber|temiz
+schmutzig|kirli
+voll|dolu
+leer|boş
+lang|uzun
+kurz|kısa
+hoch|yüksek
+niedrig|alçak/düşük
+richtig|doğru
+falsch|yanlış
+müde|yorgun
+beschäftigt|meşgul
+bereit|hazır
+gleich|aynı
+anders|farklı
+was|ne
+wer|kim
+wo|nerede
+wann|ne zaman
+warum|neden/niçin
+wie|nasıl
+ja|evet
+nein|hayır
+sehr|çok
+ein bisschen|biraz
+hier|burada
+dort|orada
+hallo|merhaba
+Auf Wiedersehen|hoşça kal/güle güle
+Gute Nacht|iyi geceler
+willkommen|hoş geldin
+Entschuldigung|affedersiniz/pardon
+# B1
+rennen|koşmak
+sitzen|oturmak
+stehen|ayakta durmak
+öffnen|açmak
+schließen|kapatmak
+beginnen|başlamak
+beenden|bitirmek
+suchen|aramak
+denken|düşünmek
+verstehen|anlamak
+sich erinnern|hatırlamak
+vergessen|unutmak
+helfen|yardım etmek
+fragen|sormak
+weinen|ağlamak
+lachen|gülmek
+singen|şarkı söylemek
+tanzen|dans etmek
+spielen|oynamak
+schwimmen|yüzmek
+fliegen|uçmak
+kochen|pişirmek
+waschen|yıkamak
+besuchen|ziyaret etmek
+reisen|seyahat etmek
+benutzen|kullanmak
+verkaufen|satmak
+leben|yaşamak
+sterben|ölmek
+gewinnen|kazanmak
+verlieren|kaybetmek
+wichtig|önemli
+Unterricht|ders
+Prüfung|sınav
+Wort|kelime/sözcük
+Satz|cümle
+Zahl|sayı/rakam
+Lehrer|öğretmen
+Student|öğrenci
+Büro|ofis/büro
+Gehalt|maaş
+Besprechung|toplantı
+Idee|fikir
+Geschichte|hikaye/öykü
+Musik|müzik
+Film|film
+Fußball|futbol
+Spiel|oyun
+Foto|fotoğraf/resim
+Geschenk|hediye
+Urlaub|tatil
+Nachrichten|haber
+Brief|mektup
+alle|hepsi/tüm
+einige|bazı
+mehr|daha fazla/daha çok
+weniger|daha az
+halb|yarım
+und|ve
+aber|ama/fakat
+oder|veya/ya da
+weil|çünkü
+für|için
 `,
   idioms: [
     { p: "Ich verstehe nur Bahnhof", lit: "Sadece tren istasyonu anlıyorum", nat: "Hiçbir şey anlamadım" },

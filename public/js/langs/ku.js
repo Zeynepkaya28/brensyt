@@ -104,6 +104,210 @@ germ|sıcak
 sar|soğuk
 hêsan|kolay
 zehmet|zor/güç
+# A2
+keç|kız çocuğu/kız
+kur|erkek çocuğu/oğlan
+rû|yüz
+guh|kulak
+poz|burun
+dev|ağız
+diran|diş
+pê|ayak
+xwîn|kan
+por|saç
+tilî|parmak
+tenduristî|sağlık
+nexweş|hasta
+doktor|doktor/hekim
+êş|ağrı
+sêv|elma
+hêk|yumurta
+penîr|peynir
+birinc|pirinç/pilav
+sebze|sebze
+taştê|kahvaltı
+firavîn|öğle yemeği
+şîv|akşam yemeği
+hingiv|bal
+mirîşk|tavuk
+şorbe|çorba
+şîranî|tatlı
+birçî|aç
+mifte|anahtar
+têlefon|telefon
+komputer|bilgisayar
+çente|çanta
+qelem|kalem
+kaxez|kağıt
+pêlav|ayakkabı
+cil|kıyafet/giysi
+ronahî|ışık
+baxçe|bahçe
+pira|köprü
+muze|müze
+nexweşxane|hastane
+dikan|dükkan/mağaza
+xwaringeh|restoran/lokanta
+otêl|otel
+balafirgeh|havaalanı
+stasyon|istasyon/gar
+trên|tren
+balafir|uçak
+bilêt|bilet
+nexşe|harita
+ba|rüzgar
+ewr|bulut
+ezman|gökyüzü/gök
+stêr|yıldız
+çem|nehir/ırmak
+gol|göl
+daristan|orman
+agir|ateş
+ax|toprak
+hewa|hava durumu/hava
+heywan|hayvan
+çûk|kuş
+hesp|at
+çêlek|inek
+pez|koyun
+şêr|aslan
+hirç|ayı
+duh|dün
+niha|şimdi
+paşê|sonra
+berê|önce
+her dem|her zaman
+tu carî|asla/hiçbir zaman
+carinan|bazen
+zû|erken
+dereng|geç
+dawiya hefteyê|hafta sonu
+duşem|pazartesi
+sêşem|salı
+çarşem|çarşamba
+pêncşem|perşembe
+în|cuma
+şemî|cumartesi
+yekşem|pazar
+sor|kırmızı
+şîn|mavi
+kesk|yeşil
+zer|sarı
+reş|siyah
+spî|beyaz
+yek|bir
+du|iki
+sê|üç
+çar|dört
+pênc|beş
+şeş|altı
+heft|yedi
+heşt|sekiz
+neh|dokuz
+deh|on
+bilez|hızlı
+hêdî|yavaş
+bihêz|güçlü
+lawaz|zayıf
+ciwan|genç
+dewlemend|zengin
+feqîr|fakir/yoksul
+paqij|temiz
+qirêj|kirli
+tije|dolu
+vala|boş
+dirêj|uzun
+kurt|kısa
+bilind|yüksek
+nizm|alçak/düşük
+rast|doğru
+şaş|yanlış
+westiyayî|yorgun
+mijûl|meşgul
+amade|hazır
+eynî|aynı
+cuda|farklı
+çi|ne
+kî|kim
+li ku|nerede
+kengî|ne zaman
+çima|neden/niçin
+çawa|nasıl
+erê|evet
+na|hayır
+pir|çok
+hinekî|biraz
+li vir|burada
+li wir|orada
+silav|merhaba
+xatirê te|hoşça kal/güle güle
+şev bixêr|iyi geceler
+bi xêr hatî|hoş geldin
+bibore|affedersiniz/pardon
+# B1
+bezîn|koşmak
+rûniştin|oturmak
+rawestîn|ayakta durmak
+vekirin|açmak
+girtin|kapatmak
+destpêkirin|başlamak
+temam kirin|bitirmek
+lêgerîn|aramak
+fikirîn|düşünmek
+fêmkirin|anlamak
+bi bîr anîn|hatırlamak
+jibîrkirin|unutmak
+alîkarî kirin|yardım etmek
+pirsîn|sormak
+girîn|ağlamak
+kenîn|gülmek
+stran gotin|şarkı söylemek
+direqisîn|dans etmek
+lîstin|oynamak
+avjenî|yüzmek
+firîn|uçmak
+pijandin|pişirmek
+şûştin|yıkamak
+serdan kirin|ziyaret etmek
+rêwîtî kirin|seyahat etmek
+bikaranîn|kullanmak
+firotin|satmak
+jiyîn|yaşamak
+mirin|ölmek
+bi ser ketin|kazanmak
+windakirin|kaybetmek
+girîng|önemli
+ders|ders
+ezmûn|sınav
+peyv|kelime/sözcük
+hevok|cümle
+hejmar|sayı/rakam
+mamoste|öğretmen
+xwendekar|öğrenci
+ofîs|ofis/büro
+mûçe|maaş
+civîn|toplantı
+raman|fikir
+çîrok|hikaye/öykü
+muzîk|müzik
+fîlm|film
+futbol|futbol
+lîstik|oyun
+wêne|fotoğraf/resim
+diyarî|hediye
+betlane|tatil
+nûçe|haber
+name|mektup
+hemû|hepsi/tüm
+hin|bazı
+zêdetir|daha fazla/daha çok
+kêmtir|daha az
+nîv|yarım
+û|ve
+lê|ama/fakat
+an|veya/ya da
+ji ber ku|çünkü
+ji bo|için
 `,
   idioms: [
     { p: "Ser çavan", lit: "Gözlerin üstüne", nat: "Başım gözüm üstüne" },

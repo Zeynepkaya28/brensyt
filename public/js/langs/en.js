@@ -135,6 +135,210 @@ reluctant|isteksiz/gönülsüz||She was reluctant to speak.|Konuşmaya isteksizd
 resolve|çözmek/çözüme kavuşturmak||They want to resolve the conflict.|Anlaşmazlığı çözmek istiyorlar.
 sustain|sürdürmek/devam ettirmek||The planet cannot sustain this growth.|Gezegen bu büyümeyi sürdüremez.
 vulnerable|savunmasız/hassas||Children are vulnerable to this disease.|Çocuklar bu hastalığa karşı savunmasızdır.
+# A2
+girl|kız çocuğu/kız
+boy|erkek çocuğu/oğlan
+face|yüz
+ear|kulak
+nose|burun
+mouth|ağız
+tooth|diş
+foot|ayak
+blood|kan
+hair|saç
+finger|parmak
+health|sağlık
+sick/ill|hasta
+doctor|doktor/hekim
+pain|ağrı
+apple|elma
+egg|yumurta
+cheese|peynir
+rice|pirinç/pilav
+vegetable|sebze
+breakfast|kahvaltı
+lunch|öğle yemeği
+dinner|akşam yemeği
+honey|bal
+chicken|tavuk
+soup|çorba
+dessert|tatlı
+hungry|aç
+key|anahtar
+phone|telefon
+computer|bilgisayar
+bag|çanta
+pen|kalem
+paper|kağıt
+shoe|ayakkabı
+clothes|kıyafet/giysi
+light|ışık
+garden|bahçe
+bridge|köprü
+museum|müze
+hospital|hastane
+shop|dükkan/mağaza
+restaurant|restoran/lokanta
+hotel|otel
+airport|havaalanı
+station|istasyon/gar
+train|tren
+airplane|uçak
+ticket|bilet
+map|harita
+wind|rüzgar
+cloud|bulut
+sky|gökyüzü/gök
+star|yıldız
+river|nehir/ırmak
+lake|göl
+forest|orman
+fire|ateş
+soil|toprak
+weather|hava durumu/hava
+animal|hayvan
+bird|kuş
+horse|at
+cow|inek
+sheep|koyun
+lion|aslan
+bear|ayı
+yesterday|dün
+now|şimdi
+later|sonra
+before|önce
+always|her zaman
+never|asla/hiçbir zaman
+sometimes|bazen
+early|erken
+late|geç
+weekend|hafta sonu
+Monday|pazartesi
+Tuesday|salı
+Wednesday|çarşamba
+Thursday|perşembe
+Friday|cuma
+Saturday|cumartesi
+Sunday|pazar
+red|kırmızı
+blue|mavi
+green|yeşil
+yellow|sarı
+black|siyah
+white|beyaz
+one|bir
+two|iki
+three|üç
+four|dört
+five|beş
+six|altı
+seven|yedi
+eight|sekiz
+nine|dokuz
+ten|on
+fast|hızlı
+slow|yavaş
+strong|güçlü
+weak|zayıf
+young|genç
+rich|zengin
+poor|fakir/yoksul
+clean|temiz
+dirty|kirli
+full|dolu
+empty|boş
+long|uzun
+short|kısa
+high|yüksek
+low|alçak/düşük
+correct|doğru
+wrong|yanlış
+tired|yorgun
+busy|meşgul
+ready|hazır
+same|aynı
+different|farklı
+what|ne
+who|kim
+where|nerede
+when|ne zaman
+why|neden/niçin
+how|nasıl
+yes|evet
+no|hayır
+very|çok
+a little|biraz
+here|burada
+there|orada
+hello|merhaba
+goodbye|hoşça kal/güle güle
+good night|iyi geceler
+welcome|hoş geldin
+sorry|affedersiniz/pardon
+# B1
+run|koşmak
+sit|oturmak
+stand|ayakta durmak
+open|açmak
+close|kapatmak
+begin|başlamak
+finish|bitirmek
+search|aramak
+think|düşünmek
+understand|anlamak
+remember|hatırlamak
+forget|unutmak
+help|yardım etmek
+ask|sormak
+cry|ağlamak
+laugh|gülmek
+sing|şarkı söylemek
+dance|dans etmek
+play|oynamak
+swim|yüzmek
+fly|uçmak
+cook|pişirmek
+wash|yıkamak
+visit|ziyaret etmek
+travel|seyahat etmek
+use|kullanmak
+sell|satmak
+live|yaşamak
+die|ölmek
+win|kazanmak
+lose|kaybetmek
+important|önemli
+lesson|ders
+exam|sınav
+word|kelime/sözcük
+sentence|cümle
+number|sayı/rakam
+teacher|öğretmen
+student|öğrenci
+office|ofis/büro
+salary|maaş
+meeting|toplantı
+idea|fikir
+story|hikaye/öykü
+music|müzik
+film|film
+football|futbol
+game|oyun
+photo|fotoğraf/resim
+gift|hediye
+holiday|tatil
+news|haber
+letter|mektup
+all|hepsi/tüm
+some|bazı
+more|daha fazla/daha çok
+less|daha az
+half|yarım
+and|ve
+but|ama/fakat
+or|veya/ya da
+because|çünkü
+for|için
 `,
   idioms: [
     { p: "It's raining cats and dogs", lit: "Kedi köpek yağıyor", nat: "Bardaktan boşanırcasına yağmur yağıyor" },

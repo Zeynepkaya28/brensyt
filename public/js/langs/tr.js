@@ -104,6 +104,210 @@ sıcak|hot
 soğuk|cold
 kolay|easy
 zor|difficult
+# A2
+kız çocuğu|girl
+erkek çocuğu|boy
+yüz|face
+kulak|ear
+burun|nose
+ağız|mouth
+diş|tooth
+ayak|foot
+kan|blood
+saç|hair
+parmak|finger
+sağlık|health
+hasta|sick/ill
+doktor|doctor
+ağrı|pain
+elma|apple
+yumurta|egg
+peynir|cheese
+pirinç|rice
+sebze|vegetable
+kahvaltı|breakfast
+öğle yemeği|lunch
+akşam yemeği|dinner
+bal|honey
+tavuk|chicken
+çorba|soup
+tatlı|dessert
+aç|hungry
+anahtar|key
+telefon|phone
+bilgisayar|computer
+çanta|bag
+kalem|pen
+kağıt|paper
+ayakkabı|shoe
+kıyafet|clothes
+ışık|light
+bahçe|garden
+köprü|bridge
+müze|museum
+hastane|hospital
+dükkan|shop
+restoran|restaurant
+otel|hotel
+havaalanı|airport
+istasyon|station
+tren|train
+uçak|airplane
+bilet|ticket
+harita|map
+rüzgar|wind
+bulut|cloud
+gökyüzü|sky
+yıldız|star
+nehir|river
+göl|lake
+orman|forest
+ateş|fire
+toprak|soil
+hava durumu|weather
+hayvan|animal
+kuş|bird
+at|horse
+inek|cow
+koyun|sheep
+aslan|lion
+ayı|bear
+dün|yesterday
+şimdi|now
+sonra|later
+önce|before
+her zaman|always
+asla|never
+bazen|sometimes
+erken|early
+geç|late
+hafta sonu|weekend
+pazartesi|Monday
+salı|Tuesday
+çarşamba|Wednesday
+perşembe|Thursday
+cuma|Friday
+cumartesi|Saturday
+pazar|Sunday
+kırmızı|red
+mavi|blue
+yeşil|green
+sarı|yellow
+siyah|black
+beyaz|white
+bir|one
+iki|two
+üç|three
+dört|four
+beş|five
+altı|six
+yedi|seven
+sekiz|eight
+dokuz|nine
+on|ten
+hızlı|fast
+yavaş|slow
+güçlü|strong
+zayıf|weak
+genç|young
+zengin|rich
+fakir|poor
+temiz|clean
+kirli|dirty
+dolu|full
+boş|empty
+uzun|long
+kısa|short
+yüksek|high
+alçak|low
+doğru|correct
+yanlış|wrong
+yorgun|tired
+meşgul|busy
+hazır|ready
+aynı|same
+farklı|different
+ne|what
+kim|who
+nerede|where
+ne zaman|when
+neden|why
+nasıl|how
+evet|yes
+hayır|no
+çok|very
+biraz|a little
+burada|here
+orada|there
+merhaba|hello
+hoşça kal|goodbye
+iyi geceler|good night
+hoş geldin|welcome
+affedersiniz|sorry
+# B1
+koşmak|run
+oturmak|sit
+ayakta durmak|stand
+açmak|open
+kapatmak|close
+başlamak|begin
+bitirmek|finish
+aramak|search
+düşünmek|think
+anlamak|understand
+hatırlamak|remember
+unutmak|forget
+yardım etmek|help
+sormak|ask
+ağlamak|cry
+gülmek|laugh
+şarkı söylemek|sing
+dans etmek|dance
+oynamak|play
+yüzmek|swim
+uçmak|fly
+pişirmek|cook
+yıkamak|wash
+ziyaret etmek|visit
+seyahat etmek|travel
+kullanmak|use
+satmak|sell
+yaşamak|live
+ölmek|die
+kazanmak|win
+kaybetmek|lose
+önemli|important
+ders|lesson
+sınav|exam
+kelime|word
+cümle|sentence
+sayı|number
+öğretmen|teacher
+öğrenci|student
+ofis|office
+maaş|salary
+toplantı|meeting
+fikir|idea
+hikaye|story
+müzik|music
+film|film
+futbol|football
+oyun|game
+fotoğraf|photo
+hediye|gift
+tatil|holiday
+haber|news
+mektup|letter
+hepsi|all
+bazı|some
+daha fazla|more
+daha az|less
+yarım|half
+ve|and
+ama|but
+veya|or
+çünkü|because
+için|for
 `,
   idioms: [
     { p: "Armut piş, ağzıma düş", lit: "Pear, cook and fall into my mouth", nat: "Expecting everything on a silver platter" },
