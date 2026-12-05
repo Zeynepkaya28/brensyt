@@ -9,8 +9,8 @@ export function say(text, langCode = "tr-TR", bearEl = null) {
   if (muted() || !text || !("speechSynthesis" in window)) return false;
   const u = new SpeechSynthesisUtterance(text);
   u.lang = langCode;
-  u.rate = 0.95;
-  u.pitch = 1.25; // ayıcık biraz tatlı konuşsun
+  u.rate = 1;
+  u.pitch = 1.1; // yüksek perde boğuk/cızırtılı çıkıyordu; hafif tatlı yeter
   // Dile uyan bir ses varsa açıkça seç (bazı tarayıcılar yalnızca lang ile doğru sesi bulamaz).
   const prefix = langCode.slice(0, 2).toLowerCase();
   const voices = speechSynthesis.getVoices();

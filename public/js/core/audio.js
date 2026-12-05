@@ -20,27 +20,23 @@ export function tone(freq, start, dur, type = "sine", vol = 0.25) {
 // Doğru cevap: "dın!"
 export function ding() { tone(1318, 0, 0.5); tone(1760, 0.09, 0.7); }
 
-// Yanlış cevap: ayıcık homurtusu
+// Yanlış cevap: tatlı, yumuşak bir "ıhh-ıhh" (homurtu değil; ayıcık hafifçe üzülür)
 export function growl() {
   const a = ac(), t = a.currentTime;
-  const o = a.createOscillator(), lfo = a.createOscillator(), lfoGain = a.createGain();
-  const filter = a.createBiquadFilter(), g = a.createGain();
-  o.type = "sawtooth";
-  o.frequency.setValueAtTime(95, t);
-  o.frequency.linearRampToValueAtTime(120, t + 0.25);
-  o.frequency.linearRampToValueAtTime(62, t + 0.9);
-  lfo.frequency.value = 26;
-  lfoGain.gain.value = 22;
-  lfo.connect(lfoGain).connect(o.frequency);
-  filter.type = "lowpass";
-  filter.frequency.value = 520;
-  filter.Q.value = 6;
-  g.gain.setValueAtTime(0.001, t);
-  g.gain.linearRampToValueAtTime(0.4, t + 0.12);
-  g.gain.exponentialRampToValueAtTime(0.001, t + 0.95);
-  o.connect(filter).connect(g).connect(a.destination);
-  o.start(t); lfo.start(t);
-  o.stop(t + 1); lfo.stop(t + 1);
+  [[420, 0, 0.32], [330, 0.28, 0.5]].forEach(([f, s, d]) => {
+    const o = a.createOscillator(), g = a.createGain(), v = a.createOscillator(), vg = a.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(f * 1.12, t + s);
+    o.frequency.exponentialRampToValueAtTime(f, t + s + d * 0.8);
+    v.frequency.value = 6; vg.gain.value = 7; // hafif titreme, sevimli
+    v.connect(vg).connect(o.frequency);
+    g.gain.setValueAtTime(0.001, t + s);
+    g.gain.linearRampToValueAtTime(0.22, t + s + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.001, t + s + d);
+    o.connect(g).connect(a.destination);
+    o.start(t + s); v.start(t + s);
+    o.stop(t + s + d + 0.05); v.stop(t + s + d + 0.05);
+  });
 }
 
 export function fanfare() { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.12, 0.45, "triangle", 0.2)); }
