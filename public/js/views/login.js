@@ -2,6 +2,7 @@
 import { h, tilt } from "../core/dom.js";
 import { teddy, trackEyes } from "../core/teddy.js";
 import * as auth from "../core/auth.js";
+import { themeButton } from "../core/theme.js";
 
 // Şifre kutusu + göster/gizle düğmesi. Düğmeye basınca kutu odağını kaybetmez.
 function passwordField(input) {
@@ -115,6 +116,7 @@ export function renderLogin(root, onAuth) {
     .then((ok) => { if (ok) gFallback.remove(); }).catch(() => {});
 
   root.append(h("section", { class: "login" },
+    h("div", { class: "login-theme" }, themeButton()),
     h("div", { class: "login-stage" },
       h("div", { class: "stage-3d" }, tilt(h("div", { class: "stage-inner" }, bubble, bear), 16)),
       h("h1", { class: "logo-word" }, "Brensyt"),
@@ -155,6 +157,7 @@ export function renderRecovery(root, onDone) {
     h("label", { class: "field" }, h("span", {}, "Tekrar"), passwordField(two)),
     error, submit);
   root.append(h("section", { class: "login" },
+    h("div", { class: "login-theme" }, themeButton()),
     h("div", { class: "login-stage" }, h("div", { class: "stage-3d" }, tilt(h("div", { class: "stage-inner" }, bear), 16)), h("h1", { class: "logo-word" }, "Brensyt")),
     h("div", { class: "login-card" }, form)));
 }

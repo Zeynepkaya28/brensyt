@@ -6,6 +6,7 @@ import * as store from "./core/store.js";
 import { pop } from "./core/audio.js";
 import { LANGS, LANG_LIST } from "./langs/index.js";
 import { renderLogin, renderRecovery } from "./views/login.js";
+import { initTheme, themeButton } from "./core/theme.js";
 import { renderToday } from "./views/today.js";
 import { renderCards } from "./views/cards.js";
 import { renderChat } from "./views/chat.js";
@@ -35,18 +36,7 @@ const ROUTES = [
 let user = null;
 let cleanup = null;
 
-// Tema: kayıtlı seçim yoksa cihazın tercihine uyar.
-const THEME_KEY = "brensyt:theme";
-const root = document.documentElement;
-root.dataset.theme = localStorage.getItem(THEME_KEY) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-function themeButton() {
-  const btn = h("button", { class: "chip-btn", title: "Açık / koyu tema", onclick: () => {
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-    localStorage.setItem(THEME_KEY, root.dataset.theme);
-    btn.textContent = root.dataset.theme === "dark" ? "☀️" : "🌙";
-  } }, root.dataset.theme === "dark" ? "☀️" : "🌙");
-  return btn;
-}
+initTheme();
 
 // Yükleme ekranı: Brensyt çubuğun üstünde yürür.
 function loading(text = "Brensyt yola çıktı…", ms = 1700) {
