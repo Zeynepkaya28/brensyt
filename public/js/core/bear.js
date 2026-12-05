@@ -11,13 +11,20 @@ export function say(text, langCode = "tr-TR", bearEl = null) {
   u.lang = langCode;
   u.rate = 0.95;
   u.pitch = 1.25; // ayıcık biraz tatlı konuşsun
+  // Dile uyan bir ses varsa açıkça seç (bazı tarayıcılar yalnızca lang ile doğru sesi bulamaz).
+  const prefix = langCode.slice(0, 2).toLowerCase();
+  const voices = speechSynthesis.getVoices();
+  const voice = voices.find((v) => v.lang.toLowerCase() === langCode.toLowerCase())
+    || voices.find((v) => v.lang.toLowerCase().startsWith(prefix));
+  if (voice) u.voice = voice;
   const on = () => bearEl?.classList.add("talk");
   const off = () => bearEl?.classList.remove("talk");
   u.onstart = on;
   u.onend = off;
   u.onerror = off;
+  // Chrome, cancel() hemen ardından gelen speak() çağrısını bazen yutar; kısa bekleyip konuş.
   speechSynthesis.cancel();
-  speechSynthesis.speak(u);
+  setTimeout(() => { speechSynthesis.resume(); speechSynthesis.speak(u); }, 80);
   return true;
 }
 

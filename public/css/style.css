@@ -114,7 +114,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--bear); outline: 
 .stage-inner { position: relative; padding: 3.2rem 2rem 0; transform-style: preserve-3d; transition: transform .15s ease-out; }
 .stage-inner .teddy { transform: translateZ(40px); filter: drop-shadow(0 22px 18px rgba(59, 42, 30, .25)); }
 .bubble { display: inline-block; background: var(--card); border: 2.5px solid var(--ink); border-radius: 22px; padding: .45em 1.1em; font: 700 1.25rem var(--serif); position: relative; box-shadow: 4px 4px 0 var(--honey); }
-.stage-inner .bubble { position: absolute; top: 0; right: -10px; transform: translateZ(90px) rotate(4deg); }
+.stage-inner .bubble { position: absolute; top: 34px; right: -10px; transform: translateZ(90px) rotate(4deg); }
 .bubble::after { content: ""; position: absolute; left: 26px; bottom: -13px; width: 20px; height: 20px; background: var(--card); border: 2.5px solid var(--ink); border-top: 0; border-left: 0; transform: rotate(45deg); }
 .bubble.pop { animation: pop .4s cubic-bezier(.3, 1.7, .5, 1); }
 @keyframes pop { from { scale: .5; opacity: 0; } }

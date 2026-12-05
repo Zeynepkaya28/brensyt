@@ -34,6 +34,9 @@ export function renderLogin(root, onAuth) {
   bear.setAttribute("aria-label", "Ayıcığa dokun, merhaba desin");
   const hello = () => say(bubble.textContent, HELLO_LANG[i % HELLO_LANG.length], bear);
   bear.addEventListener("click", hello);
+  bubble.addEventListener("click", hello);
+  bubble.style.cursor = "pointer";
+  bubble.title = "Dinlemek için dokun";
   bear.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hello(); } });
   let i = 0;
   const timer = setInterval(() => {
