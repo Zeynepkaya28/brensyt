@@ -634,3 +634,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--bear); outline: 
 /* ---------- Giriş ekranındaki tema düğmesi ---------- */
 .login-theme { position: fixed; top: .9rem; right: .9rem; z-index: 5; }
 .login-theme .chip-btn { width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: 1.25rem; display: grid; place-items: center; box-shadow: var(--shadow); }
+
+/* ---------- Çocuk menüsü: gruplar ---------- */
+.kid-group { margin-bottom: 1.2rem; }
+.kid-group h2 { text-align: left; font-family: inherit; font-size: 1.25rem; margin: 1.4rem 0 .7rem; color: var(--ink); text-shadow: 1px 1px 0 #fff; }

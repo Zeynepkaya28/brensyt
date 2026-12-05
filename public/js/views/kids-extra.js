@@ -26,7 +26,7 @@ export function song(stage, lesson, { lang, code, back }) {
     }
     const it = lesson.items[step % lesson.items.length], word = it.words[code];
     pic.textContent = it.pic;
-    pic.classList.toggle("digit", it.pic.length === 1);
+    pic.classList.toggle("digit", /^\d+$/.test(it.pic));
     pic.classList.remove("beat");
     void pic.offsetWidth;
     pic.classList.add("beat");

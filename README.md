@@ -53,7 +53,7 @@ Anahtar olmadan çalışanlar: kartlar, tekrar, hata defteri, kelime sınavı, k
 - **Kalıp defteri** ve "Tavuk avı": kelimesi kelimesine çeviri mi, doğal çeviri mi?
 - **Brensyt ile sohbet**: çeviri masası veya "bugünkü konumuz"; Kolay / Orta / Zor; isteğe bağlı kaynak taraması.
 - **Çalışma programı**, **ilerleme grafikleri**, **rozetler** ve **Brensyt'in dolabı**.
-- **Çocuk bölümü**: 13 konu (hayvanlar, renkler, sayılar, meyveler, aile, vücut, sofra, taşıtlar, ev, hava, okul, meslekler, doğa); her konuda animasyonlu ders, eşleştirme ve hafıza oyunu, kelime şarkısı. Ayrıca 22 renkli ve kendi rengini seçebildiğin boyama sayfası, hikâye kitabı, ebeveyn özeti, ebeveyn kilidi ve günlük süre sınırı.
+- **Çocuk bölümü**: 24 konu 5 grupta (hayvanlar, çiftlik, deniz, böcekler, doğa, hava, mevsimler, meyveler, sebzeler, sofra, mutfak, ev, aile, vücut, kıyafetler, taşıtlar, meslekler, okul, sayılar 1–10, renkler, şekiller, müzik, spor); her konuda animasyonlu ders, eşleştirme ve hafıza oyunu, kelime şarkısı. Ayrıca 22 renkli ve kendi rengini seçebildiğin boyama sayfası, hikâye kitabı, ebeveyn özeti, ebeveyn kilidi ve günlük süre sınırı.
 - **Düello** (Sınav sayfası): aynı cihazda iki kişi sırayla yarışır. İnternet üzerinden düello henüz yok.
 - **Lider tablosu** (Ödüller): bulut açıkken tüm kullanıcılar, kapalıyken bu cihazdaki hesaplar.
 - **Koyu tema**; telefona ana ekran uygulaması olarak kurulabilir.

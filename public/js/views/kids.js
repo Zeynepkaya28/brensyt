@@ -102,6 +102,86 @@ const LESSONS = [
     item("🌊", "sea", "Meer", "mar", "mer", "deniz", "mar", "derya", "море", "海"),
     item("🌙", "moon", "Mond", "luna", "lune", "ay", "lua", "heyv", "луна", "月亮"),
   ] },
+  { id: "clothes", title: "Kıyafetler", icon: "👕", sky: "meadow", items: [
+    item("👕", "shirt", "Hemd", "camisa", "chemise", "gömlek", "camisa", "kiras", "рубашка", "衬衫"),
+    item("👖", "pants", "Hose", "pantalones", "pantalon", "pantolon", "calça", "pantol", "брюки", "裤子"),
+    item("👟", "shoe", "Schuh", "zapato", "chaussure", "ayakkabı", "sapato", "pêlav", "кроссовок", "鞋"),
+    item("🧥", "jacket", "Jacke", "chaqueta", "veste", "ceket", "jaqueta", "çakêt", "куртка", "外套"),
+    item("🧣", "scarf", "Schal", "bufanda", "écharpe", "atkı", "cachecol", "şal", "шарф", "围巾"),
+  ] },
+  { id: "sports", title: "Spor", icon: "⚽", sky: "rainbow", items: [
+    item("⚽", "football", "Fußball", "fútbol", "football", "futbol", "futebol", "futbol", "футбол", "足球"),
+    item("🏀", "basketball", "Basketball", "baloncesto", "basket-ball", "basketbol", "basquete", "basketbol", "баскетбол", "篮球"),
+    item("🎾", "tennis", "Tennis", "tenis", "tennis", "tenis", "tênis", "tenîs", "теннис", "网球"),
+    item("🏊", "swimming", "Schwimmen", "natación", "natation", "yüzme", "natação", "avjenî", "плавание", "游泳"),
+    item("🏃", "running", "Laufen", "carrera", "course", "koşu", "corrida", "bezîn", "бег", "跑步"),
+  ] },
+  { id: "music", title: "Müzik", icon: "🎵", sky: "night", items: [
+    item("🎸", "guitar", "Gitarre", "guitarra", "guitare", "gitar", "violão", "gîtar", "гитара", "吉他"),
+    item("🎹", "piano", "Klavier", "piano", "piano", "piyano", "piano", "piyano", "пианино", "钢琴"),
+    item("🥁", "drum", "Trommel", "tambor", "tambour", "davul", "tambor", "dahol", "барабан", "鼓"),
+    item("🎻", "violin", "Geige", "violín", "violon", "keman", "violino", "kemançe", "скрипка", "小提琴"),
+    item("🎺", "trumpet", "Trompete", "trompeta", "trompette", "trompet", "trombeta", "trompêt", "труба", "小号"),
+  ] },
+  { id: "shapes", title: "Şekiller", icon: "🔷", sky: "rainbow", items: [
+    item("⭕", "circle", "Kreis", "círculo", "cercle", "daire", "círculo", "çember", "круг", "圆形"),
+    item("⬜", "square", "Quadrat", "cuadrado", "carré", "kare", "quadrado", "çargoşe", "квадрат", "正方形"),
+    item("🔺", "triangle", "Dreieck", "triángulo", "triangle", "üçgen", "triângulo", "sêgoşe", "треугольник", "三角形"),
+    item("⭐", "star", "Stern", "estrella", "étoile", "yıldız", "estrela", "stêr", "звезда", "星星"),
+    item("❤️", "heart", "Herz", "corazón", "cœur", "kalp", "coração", "dil", "сердце", "心形"),
+  ] },
+  { id: "seasons", title: "Mevsimler", icon: "🍂", sky: "garden", items: [
+    item("🌸", "spring", "Frühling", "primavera", "printemps", "ilkbahar", "primavera", "bihar", "весна", "春天"),
+    item("☀️", "summer", "Sommer", "verano", "été", "yaz", "verão", "havîn", "лето", "夏天"),
+    item("🍂", "autumn", "Herbst", "otoño", "automne", "sonbahar", "outono", "payîz", "осень", "秋天"),
+    item("❄️", "winter", "Winter", "invierno", "hiver", "kış", "inverno", "zivistan", "зима", "冬天"),
+  ] },
+  { id: "kitchen", title: "Mutfak", icon: "🍳", sky: "meadow", items: [
+    item("🥄", "spoon", "Löffel", "cuchara", "cuillère", "kaşık", "colher", "kevçî", "ложка", "勺子"),
+    item("☕", "cup", "Tasse", "taza", "tasse", "fincan", "xícara", "fêncan", "чашка", "杯子"),
+    item("🍳", "pan", "Pfanne", "sartén", "poêle", "tava", "frigideira", "tawe", "сковорода", "平底锅"),
+    item("🧂", "salt", "Salz", "sal", "sel", "tuz", "sal", "xwê", "соль", "盐"),
+  ] },
+  { id: "veggies", title: "Sebzeler", icon: "🥕", sky: "garden", items: [
+    item("🥕", "carrot", "Karotte", "zanahoria", "carotte", "havuç", "cenoura", "gêzer", "морковь", "胡萝卜"),
+    item("🍅", "tomato", "Tomate", "tomate", "tomate", "domates", "tomate", "bacanê sor", "помидор", "西红柿"),
+    item("🥔", "potato", "Kartoffel", "patata", "pomme de terre", "patates", "batata", "kartol", "картофель", "土豆"),
+    item("🧅", "onion", "Zwiebel", "cebolla", "oignon", "soğan", "cebola", "pîvaz", "лук", "洋葱"),
+    item("🌽", "corn", "Mais", "maíz", "maïs", "mısır", "milho", "garis", "кукуруза", "玉米"),
+  ] },
+  { id: "sea", title: "Deniz", icon: "🐋", sky: "rainbow", items: [
+    item("🐋", "whale", "Wal", "ballena", "baleine", "balina", "baleia", "balîna", "кит", "鲸鱼"),
+    item("🐬", "dolphin", "Delfin", "delfín", "dauphin", "yunus", "golfinho", "dolfîn", "дельфин", "海豚"),
+    item("🐙", "octopus", "Krake", "pulpo", "pieuvre", "ahtapot", "polvo", "heştpê", "осьминог", "章鱼"),
+    item("🐠", "fish", "Fisch", "pez", "poisson", "balık", "peixe", "masî", "рыба", "鱼"),
+  ] },
+  { id: "farm", title: "Çiftlik", icon: "🐄", sky: "meadow", items: [
+    item("🐄", "cow", "Kuh", "vaca", "vache", "inek", "vaca", "çêlek", "корова", "牛"),
+    item("🐑", "sheep", "Schaf", "oveja", "mouton", "koyun", "ovelha", "pez", "овца", "羊"),
+    item("🐔", "chicken", "Huhn", "gallina", "poule", "tavuk", "galinha", "mirîşk", "курица", "鸡"),
+    item("🐷", "pig", "Schwein", "cerdo", "cochon", "domuz", "porco", "beraz", "свинья", "猪"),
+    item("🦆", "duck", "Ente", "pato", "canard", "ördek", "pato", "werdek", "утка", "鸭子"),
+  ] },
+  { id: "bugs", title: "Böcekler", icon: "🐝", sky: "garden", items: [
+    item("🐝", "bee", "Biene", "abeja", "abeille", "arı", "abelha", "mêşhingiv", "пчела", "蜜蜂"),
+    item("🦋", "butterfly", "Schmetterling", "mariposa", "papillon", "kelebek", "borboleta", "perperok", "бабочка", "蝴蝶"),
+    item("🐜", "ant", "Ameise", "hormiga", "fourmi", "karınca", "formiga", "mûrî", "муравей", "蚂蚁"),
+  ] },
+  { id: "numbers2", title: "Sayılar 2", icon: "🔟", sky: "night", items: [
+    item("6", "six", "sechs", "seis", "six", "altı", "seis", "şeş", "шесть", "六"),
+    item("7", "seven", "sieben", "siete", "sept", "yedi", "sete", "heft", "семь", "七"),
+    item("8", "eight", "acht", "ocho", "huit", "sekiz", "oito", "heşt", "восемь", "八"),
+    item("9", "nine", "neun", "nueve", "neuf", "dokuz", "nove", "neh", "девять", "九"),
+    item("10", "ten", "zehn", "diez", "dix", "on", "dez", "deh", "десять", "十"),
+  ] },
+];
+// Menüdeki gruplar: başlık ve o gruptaki konular. Listede olmayan konu otomatik olarak "Diğer"e düşer.
+const GROUPS = [
+  ["🐾 Hayvanlar ve doğa", ["animals", "farm", "sea", "bugs", "nature", "weather", "seasons"]],
+  ["🍎 Yiyecek ve içecek", ["fruits", "veggies", "food", "kitchen"]],
+  ["🏠 Günlük hayat", ["home", "family", "body", "clothes", "vehicles", "jobs"]],
+  ["🎒 Okul, sayılar ve renkler", ["school", "numbers", "numbers2", "colors", "shapes"]],
+  ["🎵 Müzik ve spor", ["music", "sports"]],
 ];
 const SLIDE_MS = 3800;
 const MOVES = ["bounce", "spin", "slide", "grow", "swing"];
@@ -122,22 +202,32 @@ export function renderKids(root, ctx) {
       h("summary", {}, "👪 Ebeveyn özeti"),
       limitControl(),
       h("p", {}, done.length
-        ? `${lang().name}: ${done.length}/${LESSONS.length} ders tamamlandı, yaklaşık ${done.length * 5} kelime görüldü.`
+        ? `${lang().name}: ${done.length}/${LESSONS.length} ders tamamlandı, yaklaşık ${done.reduce((n, l) => n + l.items.length, 0)} kelime görüldü.`
         : `${lang().name} için henüz tamamlanan ders yok.`),
-      h("ul", {}, LESSONS.map((l) => h("li", {}, `${l.icon} ${l.title}: `, stars(l.id) ? "⭐".repeat(stars(l.id)) + ` (${stars(l.id)}/5)` : "başlanmadı"))));
+      h("ul", {}, LESSONS.map((l) => h("li", {}, `${l.icon} ${l.title}: `, stars(l.id) ? "⭐".repeat(stars(l.id)) + ` (${stars(l.id)}/${l.items.length})` : "başlanmadı"))));
   }
 
   const langSelect = h("select", { class: "lang-select", "aria-label": "Dil", onchange: (e) => { s.lang = e.target.value; save(); menu(); } },
     LANG_LIST.map((l) => h("option", { value: l.code, selected: l.code === s.lang }, `${l.flag} ${l.name}`)));
+
+  // Konuları gruplara böler; hiçbir gruba girmeyenleri "Diğer"e koyar.
+  function menuGroups() {
+    const placed = new Set(GROUPS.flatMap(([, ids]) => ids));
+    const groups = GROUPS.map(([title, ids]) => [title, ids.map((id) => LESSONS.find((l) => l.id === id)).filter(Boolean)]);
+    const rest = LESSONS.filter((l) => !placed.has(l.id));
+    if (rest.length) groups.push(["✨ Diğer", rest]);
+    return groups;
+  }
 
   function menu() {
     stop();
     put(stage, 
       h("div", { class: "kid-hello" }, trackEyes(teddy("wave")),
         h("div", { class: "bubble pop" }, `Merhaba! Bugün ${lang().name} öğreniyoruz. Bir ders seç!`)),
-      h("div", { class: "kid-tiles" }, LESSONS.map((l, i) => tilt(h("button", { class: "kid-tile c" + (i % 7), onclick: () => { pop(); play(l); } },
-        h("span", { class: "kid-tile-icon" }, l.icon), h("strong", {}, l.title),
-        h("span", {}, stars(l.id) ? "⭐".repeat(stars(l.id)) : "▶ İzle ve oyna")), 16))),
+      ...menuGroups().map(([title, lessons]) => h("section", { class: "kid-group" }, h("h2", {}, title),
+        h("div", { class: "kid-tiles" }, lessons.map((l, i) => tilt(h("button", { class: "kid-tile c" + (i % 7), onclick: () => { pop(); play(l); } },
+          h("span", { class: "kid-tile-icon" }, l.icon), h("strong", {}, l.title),
+          h("span", {}, stars(l.id) ? "⭐".repeat(stars(l.id)) : "▶ İzle ve oyna")), 16))))),
       h("div", { class: "row-center" },
         h("button", { class: "btn", onclick: () => { pop(); coloring(stage, { lang: lang(), code: s.lang, back: menu }); } }, "🖍️ Boyama sayfası"),
         h("button", { class: "btn", onclick: () => { pop(); story(stage, { lang: lang(), code: s.lang, back: menu }); } }, "📖 Hikâye kitabı")),
@@ -157,7 +247,7 @@ export function renderKids(root, ctx) {
       elapsed = 0;
       put(scene, 
         h("div", { class: "sun" }), h("div", { class: "cloud c1" }), h("div", { class: "cloud c2" }), h("div", { class: "hill" }),
-        h("div", { class: "actor " + MOVES[i % MOVES.length] + (it.pic.length === 1 ? " digit" : "") }, it.pic),
+        h("div", { class: "actor " + MOVES[i % MOVES.length] + (/^\d+$/.test(it.pic) ? " digit" : "") }, it.pic),
         h("div", { class: "caption" },
           h("strong", {}, [...word].map((ch, n) => h("span", { style: { animationDelay: n * 0.07 + "s" } }, ch))),
           s.lang !== "tr" && h("small", {}, it.words.tr)),
@@ -220,7 +310,7 @@ export function renderKids(root, ctx) {
         h("p", { class: "phase" }, `${i + 1} / ${rounds.length}`),
         h("h2", { class: "kid-word" }, word, " ", lang().speech && h("button", { class: "round", onclick: () => speak(word, lang().speech) }, "🔊")),
         h("p", {}, "Hangisi?"),
-        h("div", { class: "kid-choices" }, choices.map((c) => h("button", { class: "kid-choice" + (c.pic.length === 1 ? " digit" : ""), onclick: (e) => {
+        h("div", { class: "kid-choices" }, choices.map((c) => h("button", { class: "kid-choice" + (/^\d+$/.test(c.pic) ? " digit" : ""), onclick: (e) => {
           if (c === it) {
             ding();
             e.currentTarget.classList.add("right");
@@ -277,7 +367,7 @@ export function renderKids(root, ctx) {
         }
       } }, h("div", { class: "flip-inner" },
         h("div", { class: "face front" }, "🧸"),
-        h("div", { class: "face back" + (c.pic ? " pic" : "") + (c.pic && c.text.length === 1 ? " digit" : "") }, c.text)));
+        h("div", { class: "face back" + (c.pic ? " pic" : "") + (c.pic && /^\d+$/.test(c.text) ? " digit" : "") }, c.text)));
       return el;
     }));
     put(stage, h("h2", {}, `${lesson.icon} ${lesson.title}: eşini bul`), counter, grid,
