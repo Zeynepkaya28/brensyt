@@ -54,7 +54,7 @@ export function renderMock(box, ctx) {
         over = true;
         clearInterval(timer);
         growl();
-        await teddyJump(lang.timeUp, "Süre bitti!");
+        await teddyJump(lang.timeUp, "Süre bitti!", lang.speech);
         finish(true);
       }
     }, 1000);

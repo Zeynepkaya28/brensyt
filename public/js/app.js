@@ -7,6 +7,7 @@ import { pop } from "./core/audio.js";
 import { LANGS, LANG_LIST } from "./langs/index.js";
 import { renderLogin, renderRecovery } from "./views/login.js";
 import { initTheme, themeButton } from "./core/theme.js";
+import { chatty, muteButton } from "./core/bear.js";
 import { renderToday } from "./views/today.js";
 import { renderCards } from "./views/cards.js";
 import { renderChat } from "./views/chat.js";
@@ -103,7 +104,7 @@ function showProfilePicker() {
   const card = (profile, emoji, title, text) => tilt(h("button", { class: "pick-card " + profile, onclick: () => pick(profile) },
     h("span", { class: "pick-emoji" }, emoji), h("strong", {}, title), h("span", {}, text)), 14);
   app.append(h("section", { class: "picker" },
-    trackEyes(teddy("wave small")),
+    chatty(trackEyes(teddy("wave small")), [`Hoş geldin ${user.name}! Kim öğrenecek?`]),
     h("h1", {}, `Hoş geldin ${user.name}! Kim öğrenecek?`),
     h("div", { class: "pick-row" },
       card("adult", "🎓", "Ben", "Kartlar, sınav geri sayımı, çalışma programı ve Brensyt ile pratik"),
@@ -145,7 +146,7 @@ function showShell() {
       nav,
       h("div", { class: "top-right" },
         langSelect,
-        themeButton(),
+        muteButton(), themeButton(),
         h("button", { class: "chip-btn", title: "Çocuk bölümüne geç", onclick: () => { s.profile = "kid"; store.save(); enter(); } }, "🎈 Çocuk"),
         h("button", { class: "chip-btn", onclick: doLogout }, "Çıkış"))),
     main,
@@ -156,6 +157,7 @@ function showShell() {
     const id = location.hash.slice(1);
     const r = ROUTES.find((x) => x.id === id) || ROUTES[0];
     nav.querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.dataset.route === r.id));
+    nav.querySelector("a.on")?.scrollIntoView({ block: "nearest", inline: "center" });
     put(main, );
     main.className = "main page-" + r.id;
     cleanup = r.render(main, { user, lang: LANGS[s.lang], go: (to) => (location.hash = "#" + to), refresh: route }) || null;

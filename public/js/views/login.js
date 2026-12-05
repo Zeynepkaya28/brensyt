@@ -3,6 +3,7 @@ import { h, tilt } from "../core/dom.js";
 import { teddy, trackEyes } from "../core/teddy.js";
 import * as auth from "../core/auth.js";
 import { themeButton } from "../core/theme.js";
+import { say, chatty, muteButton } from "../core/bear.js";
 
 // Şifre kutusu + göster/gizle düğmesi. Düğmeye basınca kutu odağını kaybetmez.
 function passwordField(input) {
@@ -25,6 +26,15 @@ export function renderLogin(root, onAuth) {
   let mode = "login"; // login | register | reset
   const bear = trackEyes(teddy("wave big"));
   const bubble = h("div", { class: "bubble" }, HELLOS[0]);
+  // Ayıcığa dokununca o anki selamı o dilde söyler.
+  const HELLO_LANG = ["tr-TR", "en-US", "de-DE", "es-ES", "fr-FR", "pt-BR", "tr-TR", "ru-RU", "zh-CN"];
+  bear.classList.add("clickable");
+  bear.setAttribute("role", "button");
+  bear.setAttribute("tabindex", "0");
+  bear.setAttribute("aria-label", "Ayıcığa dokun, merhaba desin");
+  const hello = () => say(bubble.textContent, HELLO_LANG[i % HELLO_LANG.length], bear);
+  bear.addEventListener("click", hello);
+  bear.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hello(); } });
   let i = 0;
   const timer = setInterval(() => {
     if (!bubble.isConnected) return clearInterval(timer);
@@ -116,7 +126,7 @@ export function renderLogin(root, onAuth) {
     .then((ok) => { if (ok) gFallback.remove(); }).catch(() => {});
 
   root.append(h("section", { class: "login" },
-    h("div", { class: "login-theme" }, themeButton()),
+    h("div", { class: "login-theme" }, muteButton(), themeButton()),
     h("div", { class: "login-stage" },
       h("div", { class: "stage-3d" }, tilt(h("div", { class: "stage-inner" }, bubble, bear), 16)),
       h("h1", { class: "logo-word" }, "Brensyt"),
@@ -157,7 +167,7 @@ export function renderRecovery(root, onDone) {
     h("label", { class: "field" }, h("span", {}, "Tekrar"), passwordField(two)),
     error, submit);
   root.append(h("section", { class: "login" },
-    h("div", { class: "login-theme" }, themeButton()),
+    h("div", { class: "login-theme" }, muteButton(), themeButton()),
     h("div", { class: "login-stage" }, h("div", { class: "stage-3d" }, tilt(h("div", { class: "stage-inner" }, bear), 16)), h("h1", { class: "logo-word" }, "Brensyt")),
     h("div", { class: "login-card" }, form)));
 }

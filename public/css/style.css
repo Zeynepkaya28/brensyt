@@ -144,7 +144,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--bear); outline: 
 .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 1rem; padding: .55rem clamp(.8rem, 3vw, 2rem); background: var(--top-bg); backdrop-filter: blur(8px); border-bottom: 2px dashed var(--line); flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: .4rem; font: 700 1.4rem var(--serif); color: var(--title); text-decoration: none; }
 .brand .t-all { animation: none; }
-.nav { display: flex; gap: .2rem; flex: 1; flex-wrap: nowrap; overflow-x: auto; min-width: 0; scrollbar-width: none; }
+.nav { display: flex; gap: .2rem; flex: 1; flex-wrap: nowrap; overflow-x: auto; min-width: 0; padding-bottom: 6px; scrollbar-width: thin; scrollbar-color: var(--bear) transparent; }
 .nav a { white-space: nowrap; flex: none; text-decoration: none; color: var(--ink-soft); padding: .45em .85em; border-radius: 999px; font-weight: 600; font-size: .93rem; transition: background .15s, transform .15s; }
 .nav a:hover { background: var(--hover); transform: translateY(-2px); }
 .nav a.on { background: var(--ink); color: var(--paper); }
@@ -640,8 +640,18 @@ input:focus, select:focus, textarea:focus { border-color: var(--bear); outline: 
 .kid-group h2 { text-align: left; font-family: inherit; font-size: 1.25rem; margin: 1.4rem 0 .7rem; color: var(--ink); text-shadow: 1px 1px 0 #fff; }
 
 /* ---------- Kelime kategorileri ---------- */
-.cat-row { display: flex; flex-wrap: wrap; gap: .4rem; margin: .9rem 0 1rem; }
+.cat-row { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: .4rem; margin: .9rem 0 1rem; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: var(--bear) transparent; }
+.cat-row .cat-chip { flex: none; white-space: nowrap; }
 .cat-chip { border: 1.5px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: .3em .85em; font-size: .85rem; transition: transform .12s, border-color .15s; }
 .cat-chip:hover { border-color: var(--bear); transform: translateY(-2px); }
 .cat-chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .cat-chip small { margin-left: .4em; opacity: .7; font-weight: 700; }
+
+/* ---------- Kaydırma çubukları ve konuşan ayıcık ---------- */
+.nav::-webkit-scrollbar, .cat-row::-webkit-scrollbar { height: 7px; }
+.nav::-webkit-scrollbar-track, .cat-row::-webkit-scrollbar-track { background: transparent; }
+.nav::-webkit-scrollbar-thumb, .cat-row::-webkit-scrollbar-thumb { background: var(--bear); border-radius: 999px; }
+.nav a { flex: none; white-space: nowrap; }
+.teddy.clickable { cursor: pointer; }
+.teddy.clickable:focus-visible { outline: 3px solid var(--honey); outline-offset: 6px; border-radius: 16px; }
+.mute-btn { font-size: 1rem; }

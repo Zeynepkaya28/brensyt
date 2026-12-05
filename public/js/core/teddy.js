@@ -1,3 +1,4 @@
+import { say, shush } from "./bear.js";
 // Brensyt: kırmızı atkılı, kahverengi bereli ayıcık. Tek bir SVG; hareketler CSS sınıflarıyla verilir.
 const SVG = `
 <svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brensyt ayıcık">
@@ -62,8 +63,8 @@ export function trackEyes(el) {
   return el;
 }
 
-// Teddy ekrana atlar ve bir mesaj gösterir.
-export function teddyJump(message, sub = "") {
+// Teddy ekrana atlar ve bir mesaj gösterir; mesajı (varsa hedef dilde) sesli söyler.
+export function teddyJump(message, sub = "", speech = "") {
   return new Promise((resolve) => {
     const o = document.createElement("div");
     o.className = "jump-overlay";
@@ -77,9 +78,14 @@ export function teddyJump(message, sub = "") {
     const btn = document.createElement("button");
     btn.className = "btn";
     btn.textContent = "Tamam";
-    btn.onclick = () => { o.remove(); resolve(); };
-    o.append(b, teddy("jump"), btn);
+    btn.onclick = () => { shush(); o.remove(); resolve(); };
+    const jumper = teddy("jump");
+    o.append(b, jumper, btn);
     document.body.append(o);
+    if (speech) {
+      say(message, speech, jumper);
+      if (sub) setTimeout(() => { if (o.isConnected) say(sub, "tr-TR", jumper); }, 1800);
+    } else if (sub) say(`${message} ${sub}`, "tr-TR", jumper);
     btn.focus();
   });
 }

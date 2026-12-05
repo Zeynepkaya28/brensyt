@@ -1,11 +1,14 @@
 // Çocuk bölümü: animasyonlu "video" dersler, sesli kelimeler, eşleştirme ve hafıza oyunu, ebeveyn özeti.
 import { put, h, shuffle, confetti, speak, tilt } from "../core/dom.js";
 import { teddy, trackEyes } from "../core/teddy.js";
+import { say, chatty, muteButton } from "../core/bear.js";
 import { state, save, addHistory } from "../core/store.js";
 import { LANGS, LANG_LIST } from "../langs/index.js";
 import { ding, growl, fanfare, pop } from "../core/audio.js";
 import { song, coloring } from "./kids-extra.js";
 import { story, parentGate, limitControl, watchLimit } from "./kids-more.js";
+
+const KID_LINES = ["Merhaba küçük dostum! Bir ders seç, birlikte öğrenelim.", "Hayvanlar, renkler, sayılar... Hepsi seni bekliyor!", "Harikasın! Biraz daha oynayalım mı?"];
 
 // Sıra: en, de, es, fr, tr, pt, ku, ru, zh
 const ORDER = ["en", "de", "es", "fr", "tr", "pt", "ku", "ru", "zh"];
@@ -222,7 +225,7 @@ export function renderKids(root, ctx) {
   function menu() {
     stop();
     put(stage, 
-      h("div", { class: "kid-hello" }, trackEyes(teddy("wave")),
+      h("div", { class: "kid-hello" }, chatty(trackEyes(teddy("wave")), KID_LINES),
         h("div", { class: "bubble pop" }, `Merhaba! Bugün ${lang().name} öğreniyoruz. Bir ders seç!`)),
       ...menuGroups().map(([title, lessons]) => h("section", { class: "kid-group" }, h("h2", {}, title),
         h("div", { class: "kid-tiles" }, lessons.map((l, i) => tilt(h("button", { class: "kid-tile c" + (i % 7), onclick: () => { pop(); play(l); } },
@@ -377,7 +380,7 @@ export function renderKids(root, ctx) {
   root.append(h("div", { class: "kids" },
     h("header", { class: "kid-top" },
       h("span", { class: "kid-logo" }, "🎈 Brensyt Çocuk"),
-      h("div", { class: "top-right" }, langSelect,
+      h("div", { class: "top-right" }, langSelect, muteButton(),
         h("button", { class: "chip-btn", onclick: async () => { if (await parentGate()) { stop(); stopLimit(); ctx.exit(); } } }, "🎓 Büyükler"),
         h("button", { class: "chip-btn", onclick: async () => { if (await parentGate()) { stop(); stopLimit(); ctx.logout(); } } }, "Çıkış"))),
     stage));

@@ -1,6 +1,7 @@
 // "Bugün" sayfası: seri, günlük hedef, sınav geri sayımları ve günün kalıbı.
 import { put, h, tilt } from "../core/dom.js";
 import { teddy, trackEyes } from "../core/teddy.js";
+import { chatty, say } from "../core/bear.js";
 import { state, save, dayKey, daysBetween } from "../core/store.js";
 import { todaySet, currentStreak, learnedSet, dueWords, MAX_QUOTA } from "../core/daily.js";
 import { pop, ding } from "../core/audio.js";
@@ -55,7 +56,7 @@ export function renderToday(root, ctx) {
   const idiom = lang.idioms[new Date().getDate() % lang.idioms.length];
 
   const hero = h("section", { class: "hero" },
-    trackEyes(teddy("wave")),
+    chatty(trackEyes(teddy("wave"))),
     h("div", {},
       h("h1", {}, `Merhaba ${ctx.user.name}!`),
       h("p", { class: "lead" }, set.done
