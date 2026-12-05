@@ -1,7 +1,9 @@
 // Giriş. Bulut ayarı (config.js) varsa Supabase ile; yoksa bu cihazda (şifre PBKDF2 özetiyle) çalışır.
-import { cloudEnabled, googleEnabled, client, bindUser } from "./cloud.js";
+import { cloudEnabled, googleEnabled, googleAvailable, client, bindUser } from "./cloud.js";
 
 export { cloudEnabled, googleEnabled };
+// config.js'teki googleLogin: true ya da Supabase'de Google'ın açık olması yeterlidir.
+export const googleReady = async () => googleEnabled() || (await googleAvailable());
 export { accessToken } from "./cloud.js";
 
 const USERS = "brensyt:users";

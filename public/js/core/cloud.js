@@ -3,6 +3,17 @@ const cfg = () => window.BRENSYT || {};
 export const cloudEnabled = () => Boolean(cfg().supabaseUrl && cfg().supabaseKey);
 export const googleEnabled = () => cloudEnabled() && Boolean(cfg().googleLogin);
 
+// Supabase'de Google sağlayıcısı açık mı? Herkese açık ayar ucundan öğrenilir; açıksa düğme kendiliğinden çalışır.
+let googleCheck;
+export function googleAvailable() {
+  if (!cloudEnabled()) return Promise.resolve(false);
+  googleCheck ??= fetch(`${cfg().supabaseUrl}/auth/v1/settings`, { headers: { apikey: cfg().supabaseKey } })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => j?.external?.google === true)
+    .catch(() => false);
+  return googleCheck;
+}
+
 let pending;
 export function client() {
   if (!cloudEnabled()) return Promise.resolve(null);

@@ -85,9 +85,9 @@ export function renderLogin(root, onAuth) {
   }
 
   const gBox = h("div", { class: "google-box" });
-  const gFallback = h("button", { class: "btn ghost wide", type: "button", onclick: () => {
+  const gFallback = h("button", { class: "btn ghost wide", type: "button", onclick: async () => {
     if (auth.cloudEnabled()) {
-      if (!auth.googleEnabled()) { error.textContent = "Google ile giriş yakında açılacak. Şimdilik e-posta ile devam edebilirsin."; return; }
+      if (!(await auth.googleReady())) { error.textContent = "Google ile giriş henüz açılmadı. Şimdilik e-posta ile devam edebilirsin."; return; }
       auth.googleOAuth().catch((e) => (error.textContent = e.message));
       return;
     }
