@@ -655,3 +655,5 @@ input:focus, select:focus, textarea:focus { border-color: var(--bear); outline: 
 .teddy.clickable { cursor: pointer; }
 .teddy.clickable:focus-visible { outline: 3px solid var(--honey); outline-offset: 6px; border-radius: 16px; }
 .mute-btn { font-size: 1rem; }
+
+.bear-toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); max-width: min(92vw, 460px); background: var(--ink); color: var(--paper); padding: .7em 1.1em; border-radius: 14px; font-size: .9rem; box-shadow: var(--shadow); z-index: 300; text-align: center; }
