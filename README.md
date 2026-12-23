@@ -66,8 +66,11 @@ Anahtar olmadan çalışanlar: kartlar, tekrar, hata defteri, kelime sınavı, k
 
 ```
 server.js              Yerel sunucu: dosyaları sunar, yapay zekâ isteklerini güvenle iletir
-lib/api.js             Yapay zekâ mantığı (yerel sunucu ve Netlify işlevi ortak kullanır)
-netlify/functions/     Netlify'da /api uçları: giriş ve günlük kota denetimi + lib/api.js
+lib/api.js             Yapay zekâ mantığı (yerel sunucu ve barındırılan site ortak kullanır)
+lib/web.js             Barındırılan sitede giriş ve günlük kota denetimi (Netlify ve Vercel)
+api/                   Vercel işlevleri: /api uçları ve günlük uyandırma görevi
+vercel.json            Vercel ayarı ve güvenlik başlıkları
+netlify/functions/     Netlify'da /api uçları (lib/web.js kullanır)
 netlify.toml           Netlify ayarı ve güvenlik başlıkları
 public/config.js       Herkese açık bulut ayarı (Supabase adresi ve publishable anahtar)
 public/js/langs/       Her dil ayrı modül (kelimeler, örnek cümleler, kalıplar); grammar.js dil bilgisi konuları
@@ -111,3 +114,9 @@ Site statik dosyalar (`public/`) ve tek bir Netlify işlevinden (`netlify/functi
 4. Yeniden yayınlayın.
 
 Not: Netlify işlevleri en fazla 60 saniye çalışır. Uzun yapay zekâ işleri (20 soruluk deneme sınavı, canlı tarih araması) nadiren bu sınıra takılabilir; yeniden denemek yeterlidir.
+
+## Yayınlama (Vercel)
+
+1. Vercel'de **Add New → Project** ile bu GitHub deposunu içe aktarın. Ayarlar `vercel.json` içindedir.
+2. **Environment Variables** altına `ANTHROPIC_API_KEY` ekleyin (gizli). İsteğe bağlı değişkenler Netlify bölümündekiyle aynıdır.
+3. Yayınladıktan sonra Supabase panelinde *Authentication → URL Configuration* altında **Site URL** ve **Redirect URLs** alanlarına yeni site adresini ekleyin; yoksa Google ile giriş ve şifre sıfırlama eski adrese döner.

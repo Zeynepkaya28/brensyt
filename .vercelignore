@@ -1,0 +1,6 @@
+netlify/
+netlify.toml
+server.js
+supabase/
+.env
+.netlify/
