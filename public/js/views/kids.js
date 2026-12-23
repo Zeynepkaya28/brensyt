@@ -316,11 +316,13 @@ export function renderKids(root, ctx) {
         h("div", { class: "kid-choices" }, choices.map((c) => h("button", { class: "kid-choice" + (/^\d+$/.test(c.pic) ? " digit" : ""), onclick: (e) => {
           if (c === it) {
             ding();
+            say(["Aferin!", "Bravo!", "Çok güzel!", "Doğru bildin!"][Math.floor(Math.random() * 4)]);
             e.currentTarget.classList.add("right");
             if (first) stars++;
             setTimeout(() => { i++; next(); }, 800);
           } else {
             growl();
+            say("Bir daha dene!");
             first = false;
             e.currentTarget.classList.remove("shake");
             void e.currentTarget.offsetWidth;

@@ -7,6 +7,11 @@ import { CATEGORIES, categoryOf } from "../langs/categories.js";
 import { canListen, listen, VOICE_ERRORS } from "../core/voice.js";
 import { ding, growl, fanfare, pop } from "../core/audio.js";
 import { familyBox } from "./family.js";
+import { say } from "../core/bear.js";
+
+const PRAISE = ["Aferin sana!", "Harikasın!", "Bravo, bildin!", "Çok güzel!", "Süpersin!"];
+const COMFORT = ["Olsun, tekrar dene.", "Az kaldı, yapabilirsin!", "Hata yapmak öğrenmenin parçası."];
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
 function dots(total, index) {
   return h("div", { class: "dots" }, Array.from({ length: total }, (_, i) =>
@@ -103,6 +108,7 @@ function quiz(box, words, lang, onDone, onWord) {
       if (isCorrect(input.value, w.m)) {
         locked = true;
         ding();
+        say(pick(PRAISE));
         flip.classList.add("flipped");
         note.textContent = "Doğru!";
         note.className = "note good";
@@ -113,10 +119,11 @@ function quiz(box, words, lang, onDone, onWord) {
         if (firstTry) addMistake(lang.code, w.w);
         firstTry = false;
         growl();
+        say(pick(COMFORT));
         flip.classList.remove("shake");
         void flip.offsetWidth;
         flip.classList.add("shake");
-        note.textContent = `Hrrr! Olmadı. Doğrusu: “${w.m[0]}”. Şimdi sen yaz, sonra devam ederiz.`;
+        note.textContent = `Ihh, olmadı. Doğrusu: “${w.m[0]}”. Şimdi sen yaz, sonra devam ederiz.`;
         note.className = "note bad";
         input.value = "";
         input.focus();

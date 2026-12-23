@@ -4,6 +4,7 @@ import { teddy, trackEyes } from "../core/teddy.js";
 import { state, save, addHistory } from "../core/store.js";
 import { askBrensyt, AI_ERRORS } from "../core/ai.js";
 import { pop } from "../core/audio.js";
+import { say } from "../core/bear.js";
 
 const LEVELS = [["easy", "Kolay"], ["medium", "Orta"], ["hard", "Zor"]];
 const TOPICS = ["Kafede sipariş", "Havalimanında", "Kendini tanıtma", "İş görüşmesi", "Doktorda", "Yol tarifi", "Alışveriş", "Hava durumu", "Hobiler", "Sınav kompozisyonu"];
@@ -66,7 +67,7 @@ export function renderChat(root, ctx) {
           reply.el.append(list);
         });
       messages.push({ role: "assistant", content: full || "…" });
-      if (full) reply.el.append(h("button", { class: "round read-btn", type: "button", title: "Sesli oku", onclick: () => speak(full, "tr-TR") }, "🔊"));
+      if (full) reply.el.append(h("button", { class: "round read-btn", type: "button", title: "Sesli oku", onclick: () => say(full, "tr-TR", bear) }, "🔊"));
     } catch (err) {
       messages.pop();
       reply.el.classList.remove("typing");
