@@ -67,7 +67,7 @@ export function renderToday(root, ctx) {
           : `${lang.name} destesindeki bütün kelimeleri öğrendin. Tekrar ve sınavla taze tut.`),
       h("div", { class: "hero-actions" },
         h("button", { class: "btn", onclick: () => ctx.go("cards") }, set.done || !set.words.length ? "Tekrar yap" : "Kartlara başla"),
-        h("button", { class: "btn ghost", onclick: () => ctx.go("brensyt") }, "Brensyt ile konuş")),
+        h("button", { class: "btn ghost needs-ai", onclick: () => ctx.go("brensyt") }, "Brensyt ile konuş")),
       due ? h("p", { class: "due-note" }, "🔁 Bugün tekrar zamanı gelen ", h("b", {}, String(due)), " kelime var.") : null));
 
   const stats = h("section", { class: "stats" },
@@ -99,7 +99,7 @@ export function renderToday(root, ctx) {
   drawCounts();
   // Tarihleri resmi sitelerden canlı çeker (Brensyt'in yapay zekâsı ve web araması ile).
   const liveNote = h("span", { class: "muted tiny" }, s.datesChecked ? `Son kontrol: ${s.datesChecked}` : "Tarihler resmi sitelerden aranır.");
-  const liveBtn = h("button", { class: "btn ghost small", onclick: async () => {
+  const liveBtn = h("button", { class: "btn ghost small needs-ai", onclick: async () => {
     liveBtn.disabled = true;
     liveNote.className = "muted tiny";
     liveNote.textContent = "Brensyt resmi sitelere bakıyor… (bir dakika sürebilir)";

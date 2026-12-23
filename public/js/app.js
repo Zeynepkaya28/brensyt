@@ -21,11 +21,14 @@ import { applyOutfit, resetOutfit } from "./core/outfit.js";
 import { renderStudio } from "./views/studio.js";
 import { startReminder } from "./core/quests.js";
 import { syncOfficialDates } from "./core/exam-dates.js";
+import { renderGames } from "./views/games.js";
+import { checkAi } from "./core/ai.js";
 
 const app = document.getElementById("app");
 const ROUTES = [
   { id: "today", label: "Bugün", icon: "☀️", render: renderToday },
   { id: "cards", label: "Kartlar", icon: "🃏", render: renderCards },
+  { id: "games", label: "Oyunlar", icon: "🎮", render: renderGames },
   { id: "idioms", label: "Kalıplar", icon: "🐔", render: renderIdioms },
   { id: "studio", label: "Atölye", icon: "✏️", render: renderStudio },
   { id: "brensyt", label: "Brensyt", icon: "🧸", render: renderChat },
@@ -38,6 +41,7 @@ let user = null;
 let cleanup = null;
 
 initTheme();
+checkAi();
 
 // Yükleme ekranı: Brensyt çubuğun üstünde yürür.
 function loading(text = "Brensyt yola çıktı…", ms = 1700) {

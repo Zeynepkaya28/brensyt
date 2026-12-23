@@ -97,6 +97,7 @@ const server = http.createServer(async (req, res) => {
     const { pathname } = new URL(req.url, "http://localhost");
     if (pathname.startsWith("/api/")) {
       if (!sameOrigin(req)) return json(res, 403, { error: "forbidden" });
+      if (req.method === "GET" && pathname === "/api/status") return json(res, 200, { ai: Boolean(process.env.ANTHROPIC_API_KEY) });
       if (req.method === "GET" && pathname === "/api/config") return json(res, 200, { googleClientId: GOOGLE_CLIENT_ID });
       if (req.method !== "POST") return json(res, 405, { error: "method_not_allowed" });
       if (!/^application\/json/.test(req.headers["content-type"] || "")) return json(res, 415, { error: "json_only" });

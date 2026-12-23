@@ -2,7 +2,7 @@
 import { put, h, speak } from "../core/dom.js";
 import { teddy, trackEyes } from "../core/teddy.js";
 import { state, save, addHistory } from "../core/store.js";
-import { askBrensyt, AI_ERRORS } from "../core/ai.js";
+import { askBrensyt, aiNotice, AI_ERRORS } from "../core/ai.js";
 import { pop } from "../core/audio.js";
 import { say } from "../core/bear.js";
 
@@ -105,6 +105,6 @@ export function renderChat(root, ctx) {
     h("label", { class: "check" }, h("input", { type: "checkbox", checked: search, onchange: (e) => (search = e.target.checked) }), "Kaynak taraması yap (sözlük ve güncel kullanım)"),
     h("button", { class: "btn ghost small", type: "button", onclick: intro }, "Yeni sohbet"));
 
-  root.append(h("div", { class: "chat" }, side, h("section", { class: "chat-main" }, log, form)));
+  root.append(aiNotice(), h("div", { class: "chat needs-ai" }, side, h("section", { class: "chat-main" }, log, form)));
   intro();
 }

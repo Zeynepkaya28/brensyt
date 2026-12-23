@@ -60,6 +60,8 @@ Anahtar olmadan çalışanlar: kartlar, tekrar, hata defteri, kelime sınavı, k
 - **Konuşan ayıcık**: Brensyt'e dokununca konuşur (giriş, ana sayfa, çocuk bölümü); süre bitince atlayıp "bitti" mesajını o dilde söyler. Üst çubuktaki 🔊 düğmesi sesi kapatır. Ses, tarayıcının konuşma motoruyla çalışır. Üst menü ve kategori satırı yatay kaydırılır.
 - **Cümle kurma** (Atölye): öğrenilen kelimeyle cümle yaz, Brensyt düzeltsin. **Telaffuz puanı** mikrofonda duyulan metnin benzerliğidir. **Zayıf konu önerisi** hata defterinden gelir.
 - **Haftalık lig** ve **internetten düello**: önce `supabase/league-and-duel.sql` dosyasını Supabase SQL Editor’de bir kez çalıştırın.
+- **Oyunlar**: kelime sıralama, dinle-yaz, boşluk doldurma, eşleştirme. **Listem** (Atölye): kendi kelimelerin. **Ayıcığın odası** ve indirilebilir **başarı kartı** (Ödüller).
+- API anahtarı yoksa yapay zekâ düğmeleri gizlenir; geri kalan her şey çalışır.
 - **Koyu tema**; telefona ana ekran uygulaması olarak kurulabilir.
 
 ## Yapı

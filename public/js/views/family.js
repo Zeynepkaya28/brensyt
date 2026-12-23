@@ -16,7 +16,7 @@ export function familyBox(word, lang) {
   const body = h("div", {});
   if (saved) put(body, rows(saved));
   else {
-    const btn = h("button", { class: "btn ghost small", onclick: async () => {
+    const btn = h("button", { class: "btn ghost small needs-ai", onclick: async () => {
       btn.disabled = true;
       btn.textContent = "Brensyt bakıyor…";
       try {

@@ -34,8 +34,15 @@ export function addCustomWord(lang, w, m) {
   s.custom[lang] ??= [];
   if (deckWords(lang).some((x) => x.w === w)) return false;
   s.custom[lang].push({ w: w.slice(0, 60), m: m.slice(0, 120) });
+  // Bugünün kartları bitmediyse yeni kelime de girebilsin diye yeniden hazırlanır.
+  if (s.today?.sets?.[lang] && !s.today.sets[lang].done) delete s.today.sets[lang];
   save();
   return true;
+}
+export function removeCustomWord(lang, w) {
+  const s = state();
+  if (s.custom?.[lang]) s.custom[lang] = s.custom[lang].filter((x) => x.w !== w);
+  save();
 }
 const wordMap = (lang) => new Map(deckWords(lang).map((x) => [x.w, x]));
 

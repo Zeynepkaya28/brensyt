@@ -50,7 +50,7 @@ export function renderPlan(root, ctx) {
         h("h3", {}, d.day), h("ul", {}, d.tasks.map((t) => h("li", {}, t)))))));
   }
 
-  const aiBtn = h("button", { class: "btn ghost", type: "button", onclick: async () => {
+  const aiBtn = h("button", { class: "btn ghost needs-ai", type: "button", onclick: async () => {
     aiBtn.disabled = true;
     aiOut.className = "plan-ai show";
     aiOut.textContent = "Brensyt düşünüyor…";

@@ -2,7 +2,7 @@
 import { put, h, shuffle, speak } from "../core/dom.js";
 import { state, save, addHistory } from "../core/store.js";
 import { deckWords, learnedWords, normalize } from "../core/daily.js";
-import { askBrensyt, AI_ERRORS } from "../core/ai.js";
+import { askBrensyt, aiOff, AI_ERRORS } from "../core/ai.js";
 import { ding, growl } from "../core/audio.js";
 
 // Çekim eklerine hoşgörülü: kelimenin kökü cümlede geçiyor mu?
@@ -30,8 +30,13 @@ export function sentences(box, lang) {
       if (!uses(text, word.w)) { growl(); note.className = "note bad"; note.textContent = `Cümlede “${word.w}” geçmiyor.`; return; }
       ding();
       note.className = "note good";
-      note.textContent = "Kelimeyi kullandın! Brensyt cümleye bakıyor…";
+      note.textContent = "Kelimeyi kullandın!";
       if (!rewarded) { rewarded = true; s.xp += 3; save(); }
+      if (aiOff()) {
+        note.textContent = "Kelimeyi doğru kullandın! +3 bal";
+        addHistory({ type: "sentence", lang: lang.code, level: s.level, topic: word.w });
+        return;
+      }
       send.disabled = true;
       out.className = "plan-ai show";
       out.textContent = "Brensyt okuyor…";
@@ -46,7 +51,7 @@ export function sentences(box, lang) {
         out.textContent = AI_ERRORS[err.message] || AI_ERRORS.failed;
       }
       send.disabled = false;
-    } }, "🧸 Brensyt baksın");
+    } }, "Kontrol et");
 
     put(box, h("div", { class: "writing" },
       h("p", { class: "muted" }, learned.length ? "Öğrendiğin kelimelerden biri:" : "Henüz kart bitirmedin; destenin başından bir kelime:"),

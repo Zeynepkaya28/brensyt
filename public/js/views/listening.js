@@ -122,7 +122,7 @@ export function listening(box, lang) {
   }
   const s = state();
   const out = h("div", { class: "listen-zone" });
-  const aiBtn = h("button", { class: "btn", onclick: async () => {
+  const aiBtn = h("button", { class: "btn needs-ai", onclick: async () => {
     aiBtn.disabled = true;
     put(out, h("div", { class: "done-box" }, teddy("walk"), h("h2", {}, "Brensyt bir diyalog yazıyor…")));
     try { dialogue(out, lang, await askJson("listening", { lang: lang.code, level: s.level })); }

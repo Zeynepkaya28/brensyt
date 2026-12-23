@@ -665,3 +665,26 @@ input:focus, select:focus, textarea:focus { border-color: var(--bear); outline: 
 .advice-icon { font-size: 2rem; }
 
 .duel-code { font: 700 2rem var(--serif); letter-spacing: .2em; user-select: all; }
+
+/* Yapay zekâ kapalıyken */
+.no-ai .needs-ai { display: none !important; }
+.ai-off { display: none; }
+.no-ai .ai-off { display: block; background: var(--paper-2); border: 2px dashed var(--bear); border-radius: var(--r); padding: 1rem 1.2rem; margin: 1rem 0; font-weight: 600; }
+/* Oyunlar, kelime listem, oda */
+.game { max-width: 640px; margin: 1.5rem auto 0; text-align: center; display: grid; gap: .8rem; justify-items: center; }
+.game .options { width: 100%; }
+.game .row-left { justify-content: center; }
+.tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; width: 100%; min-height: 3.2rem; }
+.tiles.answer { border-bottom: 3px dashed var(--line); padding-bottom: .5rem; }
+.tile { padding: .6em .9em; border-radius: 14px; border: 2.5px solid var(--ink); background: var(--card); color: var(--ink); font-weight: 600; box-shadow: 3px 3px 0 var(--line); overflow-wrap: anywhere; }
+.match { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; width: 100%; }
+.match .tile { min-height: 4.5rem; }
+.match .tile.on { background: var(--cream); border-color: var(--honey); box-shadow: 3px 3px 0 var(--honey); }
+.match .tile.done { background: var(--ok-bg); border-color: var(--leaf); opacity: .5; }
+.my-words { list-style: none; padding: 0; display: grid; gap: .4rem; max-width: 560px; }
+.my-words li { display: flex; gap: .8rem; align-items: center; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: .5rem .9rem; }
+.my-words li span { flex: 1; }
+.room-box { margin-top: 2rem; }
+.room { position: relative; height: 320px; border-radius: 24px; border: 2px dashed var(--bear); background: linear-gradient(var(--paper-2) 68%, #b98a5c 68%); overflow: hidden; margin-bottom: 1rem; }
+.room-bear { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); width: 150px; }
+.room-item { position: absolute; font-size: clamp(2.2rem, 8vw, 3.8rem); line-height: 1; }

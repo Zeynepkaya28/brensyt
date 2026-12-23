@@ -3,12 +3,13 @@ import { put, h, speak } from "../core/dom.js";
 import { teddy } from "../core/teddy.js";
 import { state, save, addHistory } from "../core/store.js";
 import { deckWords, addCustomWord, normalize } from "../core/daily.js";
-import { askBrensyt, askJson, AI_ERRORS } from "../core/ai.js";
+import { askBrensyt, askJson, aiNotice, AI_ERRORS } from "../core/ai.js";
 import { GRAMMAR } from "../langs/grammar.js";
 import { ding, growl, pop } from "../core/audio.js";
 import { listening } from "./listening.js";
 import { speaking } from "./speaking.js";
 import { sentences } from "./sentences.js";
+import { mywords } from "./mywords.js";
 
 // Yapay zekâ anahtarı olmadan da denenebilsin diye hazır bir İngilizce parça.
 const SAMPLE = {
@@ -106,7 +107,7 @@ function reading(box, lang) {
       })));
   }
 
-  const ask = h("button", { class: "btn", onclick: async () => {
+  const ask = h("button", { class: "btn needs-ai", onclick: async () => {
     ask.disabled = true;
     put(out, h("div", { class: "done-box" }, teddy("walk"), h("h2", {}, "Brensyt bir parça yazıyor…")));
     try { show(await askJson("reading", { lang: lang.code, level: s.level })); }
@@ -134,7 +135,7 @@ function writing(box, lang) {
   const out = h("div", { class: "plan-ai" });
   task.onchange = () => (hint.textContent = TASKS[task.value][1]);
   text.oninput = () => (count.textContent = `${text.value.trim() ? text.value.trim().split(/\s+/).length : 0} kelime`);
-  const send = h("button", { class: "btn", onclick: async () => {
+  const send = h("button", { class: "btn needs-ai", onclick: async () => {
     if (text.value.trim().length < 20) { out.className = "plan-ai show"; out.textContent = "Önce birkaç cümle yaz, sonra bakalım."; return; }
     send.disabled = true;
     out.className = "plan-ai show";
@@ -149,13 +150,13 @@ function writing(box, lang) {
   } }, "🧸 Brensyt düzeltsin");
   put(box, h("div", { class: "writing" },
     h("label", { class: "field" }, h("span", {}, "Görev"), task), hint, text,
-    h("div", { class: "row-left" }, send, count), out));
+    h("div", { class: "row-left" }, send, count), aiNotice(), out));
 }
 
 export function renderStudio(root, ctx) {
   const lang = ctx.lang;
   const box = h("div", { class: "studio" });
-  const pages = [["Dil bilgisi", grammar], ["Okuma", reading], ["Dinleme", listening], ["Konuşma", speaking], ["Yazma", writing], ["Cümle kurma", sentences]];
+  const pages = [["Dil bilgisi", grammar], ["Okuma", reading], ["Dinleme", listening], ["Konuşma", speaking], ["Yazma", writing], ["Cümle kurma", sentences], ["Listem", mywords]];
   let leave = null;
   const tabs = h("div", { class: "tabs" }, pages.map(([name, draw], i) => h("button", { class: i === 0 ? "on" : "", onclick: (e) => {
     tabs.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === e.currentTarget));

@@ -1,6 +1,18 @@
 // Brensyt'in yapay zekâsına bağlanır. Anahtar sunucuda durur; tarayıcı yalnızca /api ile konuşur.
 // Herkese açık sitede her istek, giriş yapmış kullanıcının anahtarıyla gider.
 import { accessToken } from "./cloud.js";
+import { h } from "./dom.js";
+
+// Anahtar yoksa yapay zekâ düğmeleri gizlenir (CSS: .no-ai .needs-ai). Yanıt gelene kadar kapalı sayılır.
+export const aiOff = () => !("document" in globalThis) || document.documentElement.classList.contains("no-ai");
+export async function checkAi() {
+  document.documentElement.classList.add("no-ai");
+  try {
+    const res = await fetch("/api/status");
+    if (res.ok && (await res.json()).ai === true) document.documentElement.classList.remove("no-ai");
+  } catch { /* sunucu yok: kapalı kalır */ }
+}
+export const aiNotice = () => h("p", { class: "ai-off" }, "🧸 Yapay zekâ özellikleri şu an kapalı. Kartlar, oyunlar ve sınav çalışmaya devam ediyor.");
 
 async function headers() {
   const token = await accessToken();

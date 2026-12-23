@@ -2,7 +2,7 @@
 import { put, h, confetti } from "../core/dom.js";
 import { teddy, teddyJump } from "../core/teddy.js";
 import { state, save, addHistory } from "../core/store.js";
-import { askJson, AI_ERRORS } from "../core/ai.js";
+import { askJson, aiNotice, AI_ERRORS } from "../core/ai.js";
 import { ding, growl, fanfare } from "../core/audio.js";
 
 const SECONDS_PER_QUESTION = 75;
@@ -21,7 +21,7 @@ export function renderMock(box, ctx) {
       h("div", { class: "plan-form" },
         h("label", { class: "field" }, h("span", {}, "Sınav"), exam),
         h("label", { class: "field" }, h("span", {}, "Uzunluk"), count)),
-      h("button", { class: "btn", onclick: () => load(exam.value, Number(count.value)) }, "Soruları hazırla")));
+      h("button", { class: "btn needs-ai", onclick: () => load(exam.value, Number(count.value)) }, "Soruları hazırla"), aiNotice()));
   }
 
   async function load(exam, count) {

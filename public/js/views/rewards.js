@@ -6,6 +6,7 @@ import { WARDROBE, outfit, owns, wear, badges } from "../core/outfit.js";
 import { ding, growl } from "../core/audio.js";
 import { buyFreeze, FREEZE_PRICE, MAX_FREEZES } from "../core/daily.js";
 import { leaderboard, league } from "./board.js";
+import { room, shareCard } from "../core/room.js";
 
 const TITLES = { scarf: "Atkılar", beret: "Bereler", extra: "Aksesuarlar" };
 
@@ -73,7 +74,9 @@ export function renderRewards(root, ctx) {
         h("div", { class: "badge-grid" }, list.map((b) => h("div", { class: "badge-card" + (b.done ? " done" : "") },
           h("span", { class: "badge-icon" }, b.icon), h("strong", {}, b.name), h("span", {}, b.text),
           h("small", {}, b.done ? "Kazanıldı" : b.progress)))),
+        shareCard(ctx.user.name),
         league(),
-        leaderboard(ctx.user.name))));
+        leaderboard(ctx.user.name))),
+    room(draw));
   draw();
 }

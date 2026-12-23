@@ -92,7 +92,7 @@ export function speaking(box, lang) {
     }, 1000);
   } }, "🎤 Cevaplamaya başla");
 
-  const judge = h("button", { class: "btn ghost", onclick: async () => {
+  const judge = h("button", { class: "btn ghost needs-ai", onclick: async () => {
     stopRecording();
     if (transcript.value.trim().length < 15) { note.textContent = "Önce birkaç cümle söyle ya da yaz."; note.className = "note bad"; return; }
     judge.disabled = true;
