@@ -15,6 +15,7 @@ const KIND = {
   idiom: (e) => ["🐔", `Tavuk avı: ${e.correct}/${e.total}`, ""],
   listening: (e) => ["🎧", `Dinleme: ${e.topic}`, `${e.correct}/${e.total} doğru`],
   speaking: (e) => ["🎤", `Konuşma provası: ${e.topic}`, `Seviye: ${LEVEL[e.level] || "-"}`],
+  sentence: (e) => ["✏️", `Cümle kurma: ${e.topic}`, ""],
   duel: (e) => ["⚔️", `Düello: ${e.topic}`, `${e.correct} – ${e.total}`],
   mock: (e) => ["📝", `${e.exam} denemesi: ${e.correct}/${e.total} (%${e.score})`, e.timedOut ? "Süre bitti" : ""],
   reading: (e) => ["📰", `Okuma: ${e.topic}`, `${e.correct}/${e.total} doğru`],

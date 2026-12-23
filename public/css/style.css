@@ -369,6 +369,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--bear); outline: 
 /* ---------- Kıyafet parçaları (dolap) ---------- */
 .t-glasses, .t-flower, .t-star { display: none; }
 .wear-glasses .t-glasses, .wear-flower .t-flower, .wear-star .t-star { display: block; }
+.t-bow, .t-headphones, .t-crown { display: none; }
+.wear-bow .t-bow, .wear-headphones .t-headphones, .wear-crown .t-crown { display: block; }
 
 /* ---------- Kartlar: tekrar rozeti, örnek cümle, sesli pratik ---------- */
 .badge { display: inline-grid; place-items: center; min-width: 1.5em; height: 1.5em; margin-left: .45em; padding: 0 .35em; border-radius: 99px; background: var(--scarf); color: #fff; font-size: .75rem; font-weight: 800; }
@@ -657,3 +659,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--bear); outline: 
 .mute-btn { font-size: 1rem; }
 
 .bear-toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); max-width: min(92vw, 460px); background: var(--ink); color: var(--paper); padding: .7em 1.1em; border-radius: 14px; font-size: .9rem; box-shadow: var(--shadow); z-index: 300; text-align: center; }
+
+.advice { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; background: var(--card); border: 2px solid var(--honey); border-radius: var(--r); padding: 1rem 1.2rem; margin-bottom: 1.5rem; }
+.advice div { flex: 1; min-width: 200px; }
+.advice-icon { font-size: 2rem; }
+
+.duel-code { font: 700 2rem var(--serif); letter-spacing: .2em; user-select: all; }

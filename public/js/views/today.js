@@ -3,7 +3,8 @@ import { put, h, tilt } from "../core/dom.js";
 import { teddy, trackEyes } from "../core/teddy.js";
 import { chatty, say } from "../core/bear.js";
 import { state, save, dayKey, daysBetween } from "../core/store.js";
-import { todaySet, currentStreak, learnedSet, dueWords, MAX_QUOTA } from "../core/daily.js";
+import { todaySet, currentStreak, learnedSet, dueWords, setCategory, MAX_QUOTA } from "../core/daily.js";
+import { weakArea } from "../core/insights.js";
 import { pop, ding } from "../core/audio.js";
 import { askDates, AI_ERRORS } from "../core/ai.js";
 import { questBox, reminderBox } from "../core/quests.js";
@@ -85,6 +86,14 @@ export function renderToday(root, ctx) {
       h("div", { class: "face back" }, h("small", {}, "Doğal karşılığı"), h("strong", {}, idiom.nat),
         h("p", {}, "Brensyt böyle çevirir: anlamı taşır, kelimeleri değil."))));
 
+  // Zayıf konu önerisi: hata defterinde en çok takılınan konu.
+  const weak = weakArea(lang.code);
+  const advice = weak && h("section", { class: "advice" },
+    h("span", { class: "advice-icon" }, weak.icon),
+    h("div", {}, h("strong", {}, `En çok takıldığın konu: ${weak.name}`),
+      h("p", { class: "muted" }, `${weak.words.slice(0, 5).map((w) => w.w).join(", ")} · toplam ${weak.mistakes} hata. Bugün bu konuya biraz zaman ayır.`)),
+    h("button", { class: "btn small", onclick: () => { if (weak.id !== "other") setCategory(lang.code, weak.id); ctx.go("cards"); } }, "Bu konuyu çalış"));
+
   const counts = h("div", { class: "count-grid" });
   const drawCounts = () => put(counts, ...s.exams.map((e) => countdown(e, drawCounts)));
   drawCounts();
@@ -123,7 +132,7 @@ export function renderToday(root, ctx) {
     save(); newName.value = ""; newDate.value = ""; drawCounts();
   } }, newName, newDate, h("button", { class: "btn small" }, "Ekle"));
 
-  root.append(hero, stats, h("section", { class: "two-col quests-row" }, questBox(ctx), reminderBox()),
+  root.append(hero, stats, advice || "", h("section", { class: "two-col quests-row" }, questBox(ctx), reminderBox()),
     h("section", { class: "two-col" },
       h("div", {}, h("h2", {}, "Sınav geri sayımı"), h("div", { class: "row-left" }, liveBtn, liveNote), counts, addForm),
       h("div", {}, h("h2", {}, "Tavuk çevirisine son"), tilt(h("div", { class: "flip-wrap" }, flip), 8))));

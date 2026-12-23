@@ -55,9 +55,11 @@ Anahtar olmadan çalışanlar: kartlar, tekrar, hata defteri, kelime sınavı, k
 - **Brensyt ile sohbet**: çeviri masası veya "bugünkü konumuz"; Kolay / Orta / Zor; isteğe bağlı kaynak taraması.
 - **Çalışma programı**, **ilerleme grafikleri**, **rozetler** ve **Brensyt'in dolabı**.
 - **Çocuk bölümü**: 24 konu 5 grupta (hayvanlar, çiftlik, deniz, böcekler, doğa, hava, mevsimler, meyveler, sebzeler, sofra, mutfak, ev, aile, vücut, kıyafetler, taşıtlar, meslekler, okul, sayılar 1–10, renkler, şekiller, müzik, spor); her konuda animasyonlu ders, eşleştirme ve hafıza oyunu, kelime şarkısı. Ayrıca 22 renkli ve kendi rengini seçebildiğin boyama sayfası, hikâye kitabı, ebeveyn özeti, ebeveyn kilidi ve günlük süre sınırı.
-- **Düello** (Sınav sayfası): aynı cihazda iki kişi sırayla yarışır. İnternet üzerinden düello henüz yok.
+- **Düello** (Sınav sayfası): aynı cihazda iki kişi sırayla yarışır. İnternetten davet koduyla da oynanır.
 - **Lider tablosu** (Ödüller): bulut açıkken tüm kullanıcılar, kapalıyken bu cihazdaki hesaplar.
 - **Konuşan ayıcık**: Brensyt'e dokununca konuşur (giriş, ana sayfa, çocuk bölümü); süre bitince atlayıp "bitti" mesajını o dilde söyler. Üst çubuktaki 🔊 düğmesi sesi kapatır. Ses, tarayıcının konuşma motoruyla çalışır. Üst menü ve kategori satırı yatay kaydırılır.
+- **Cümle kurma** (Atölye): öğrenilen kelimeyle cümle yaz, Brensyt düzeltsin. **Telaffuz puanı** mikrofonda duyulan metnin benzerliğidir. **Zayıf konu önerisi** hata defterinden gelir.
+- **Haftalık lig** ve **internetten düello**: önce `supabase/league-and-duel.sql` dosyasını Supabase SQL Editor’de bir kez çalıştırın.
 - **Koyu tema**; telefona ana ekran uygulaması olarak kurulabilir.
 
 ## Yapı

@@ -8,6 +8,7 @@ import pt from "./pt.js";
 import ku from "./ku.js";
 import ru from "./ru.js";
 import zh from "./zh.js";
+import { EXAMPLES } from "./examples.js";
 
 // Satır biçimi: kelime|anlam1/anlam2|okunuş|örnek cümle|cümlenin Türkçesi  —  "# B2" gibi satırlar seviye başlığıdır.
 function prepare(mod) {
@@ -19,7 +20,9 @@ function prepare(mod) {
     const [w, m, pron, ex, exTr] = line.split("|");
     if (!w || !m || seen.has(w)) continue; // aynı kelime iki kez yazıldıysa ilki geçerli
     seen.add(w);
-    words.push({ w, m: m.split("/"), pron: pron || "", ex: ex || "", exTr: exTr || "", level });
+    const meanings = m.split("/");
+    const shared = !ex && EXAMPLES[mod.code === "tr" ? w : meanings[0]];
+    words.push({ w, m: meanings, pron: pron || "", ex: ex || shared?.[mod.code] || "", exTr: exTr || (shared ? shared[mod.code === "tr" ? "en" : "tr"] : "") || "", level });
   }
   return { ...mod, words };
 }

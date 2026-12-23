@@ -32,6 +32,8 @@ export async function accessToken() {
   } catch { return ""; }
 }
 
+import { weekStart, weekWords } from "./league.js";
+
 let timer = null, uid = null, who = "";
 export function bindUser(id, name) { uid = id; who = name; }
 
@@ -50,6 +52,9 @@ export async function push(data) {
     const words = Object.values(data.learned || {}).reduce((n, l) => n + l.length, 0);
     await c.from("progress").upsert({ user_id: uid, data, updated_at: stamp });
     await c.from("profiles").upsert({ user_id: uid, display_name: (who || "?").slice(0, 40), words, best_streak: data.bestStreak || 0, updated_at: stamp });
+    const week = weekWords(data.learned);
+    // league_scores tablosu kurulmamışsa hata döner, yok sayılır.
+    if (week) await c.from("league_scores").upsert({ user_id: uid, week: weekStart(), name: (who || "?").slice(0, 40), words: Math.min(week, 1000), updated_at: stamp });
   } catch { /* bağlantı yoksa bir sonraki kayıtta yeniden denenir */ }
 }
 
@@ -68,4 +73,22 @@ export async function topProfiles() {
     const { data, error } = await c.from("profiles").select("display_name, words, best_streak").order("words", { ascending: false }).limit(10);
     return error ? null : data;
   } catch { return null; }
+}
+
+// Bir haftanın lig sıralaması. Tablo yoksa ya da bağlantı kurulamazsa null döner.
+export async function leagueTop(week) {
+  try {
+    const c = await client();
+    const { data, error } = await c.from("league_scores").select("user_id, name, words").eq("week", week).order("words", { ascending: false }).limit(10);
+    return error ? null : data.map((r) => ({ name: r.name, words: r.words, me: r.user_id === uid }));
+  } catch { return null; }
+}
+
+// Düello işlevleri (supabase/league-and-duel.sql).
+export async function duelRpc(fn, args) {
+  const c = await client();
+  if (!c) throw new Error("offline");
+  const { data, error } = await c.rpc(fn, args);
+  if (error) throw new Error(error.code === "PGRST202" ? "not_installed" : error.message);
+  return data;
 }

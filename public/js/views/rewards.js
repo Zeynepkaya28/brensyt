@@ -5,7 +5,7 @@ import { state } from "../core/store.js";
 import { WARDROBE, outfit, owns, wear, badges } from "../core/outfit.js";
 import { ding, growl } from "../core/audio.js";
 import { buyFreeze, FREEZE_PRICE, MAX_FREEZES } from "../core/daily.js";
-import { leaderboard } from "./board.js";
+import { leaderboard, league } from "./board.js";
 
 const TITLES = { scarf: "Atkılar", beret: "Bereler", extra: "Aksesuarlar" };
 
@@ -22,12 +22,14 @@ export function renderRewards(root, ctx) {
       h("h3", {}, TITLES[kind]),
       h("div", { class: "shelf-items" }, items.map((item) => {
         const owned = owns(kind, item.id);
+        const locked = !owned && item.streak && (s.bestStreak || 0) < item.streak;
         const on = kind === "extra" ? o.extras.includes(item.id) : o[kind] === item.id;
         return h("button", { class: "item" + (on ? " on" : "") + (owned ? "" : " locked"), title: item.name, onclick: () => {
           const wasOwned = owned;
           if (!wear(kind, item.id)) {
             growl();
-            note.textContent = `${item.name} için ${item.price - s.xp} bal puanı daha gerekiyor. Kart ve sınavlarla bal toplayabilirsin.`;
+            note.textContent = locked ? `${item.name} satılık değil: ${item.streak} günlük seri yapınca açılır.`
+              : `${item.name} için ${item.price - s.xp} bal puanı daha gerekiyor. Kart ve sınavlarla bal toplayabilirsin.`;
             note.className = "note bad";
             return;
           }
@@ -39,7 +41,7 @@ export function renderRewards(root, ctx) {
         } },
           item.colors ? h("i", { class: "swatch", style: { background: item.colors[0] } }) : h("span", { class: "item-icon" }, item.icon),
           h("span", {}, item.name),
-          h("small", {}, on ? "Üzerinde" : owned ? "Giy" : `🍯 ${item.price}`));
+          h("small", {}, on ? "Üzerinde" : owned ? "Giy" : item.streak ? (locked ? `🔒 ${item.streak} gün seri` : "Kazandın!") : `🍯 ${item.price}`));
       })))));
   }
 
@@ -71,6 +73,7 @@ export function renderRewards(root, ctx) {
         h("div", { class: "badge-grid" }, list.map((b) => h("div", { class: "badge-card" + (b.done ? " done" : "") },
           h("span", { class: "badge-icon" }, b.icon), h("strong", {}, b.name), h("span", {}, b.text),
           h("small", {}, b.done ? "Kazanıldı" : b.progress)))),
+        league(),
         leaderboard(ctx.user.name))));
   draw();
 }

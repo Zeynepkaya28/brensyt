@@ -8,6 +8,7 @@ import { canListen, listen, VOICE_ERRORS } from "../core/voice.js";
 import { ding, growl, fanfare, pop } from "../core/audio.js";
 import { familyBox } from "./family.js";
 import { say } from "../core/bear.js";
+import { score } from "../core/pronounce.js";
 
 const PRAISE = ["Aferin sana!", "Harikasın!", "Bravo, bildin!", "Çok güzel!", "Süpersin!"];
 const COMFORT = ["Olsun, tekrar dene.", "Az kaldı, yapabilirsin!", "Hata yapmak öğrenmenin parçası."];
@@ -41,14 +42,14 @@ function sayIt(word, lang) {
     note.textContent = "Dinliyorum…";
     try {
       const heard = await listen(lang.speech);
-      const target = normalize(word.w);
-      if (heard.some((t) => normalize(t).includes(target))) {
+      const points = score(word.w, heard);
+      if (points >= 80) {
         ding();
-        note.textContent = "Harika söyledin!";
+        note.textContent = `Telaffuz puanı: %${points}. ${points === 100 ? "Harika söyledin!" : "Çok iyi!"}`;
         note.className = "note good";
       } else {
         growl();
-        note.textContent = `Ben “${heard[0]}” duydum. Bir kez dinleyip tekrar dene.`;
+        note.textContent = `Telaffuz puanı: %${points}. Ben “${heard[0]}” duydum. Bir kez dinleyip tekrar dene.`;
         note.className = "note bad";
       }
     } catch (err) {

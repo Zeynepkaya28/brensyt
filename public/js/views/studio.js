@@ -8,6 +8,7 @@ import { GRAMMAR } from "../langs/grammar.js";
 import { ding, growl, pop } from "../core/audio.js";
 import { listening } from "./listening.js";
 import { speaking } from "./speaking.js";
+import { sentences } from "./sentences.js";
 
 // Yapay zekâ anahtarı olmadan da denenebilsin diye hazır bir İngilizce parça.
 const SAMPLE = {
@@ -154,7 +155,7 @@ function writing(box, lang) {
 export function renderStudio(root, ctx) {
   const lang = ctx.lang;
   const box = h("div", { class: "studio" });
-  const pages = [["Dil bilgisi", grammar], ["Okuma", reading], ["Dinleme", listening], ["Konuşma", speaking], ["Yazma", writing]];
+  const pages = [["Dil bilgisi", grammar], ["Okuma", reading], ["Dinleme", listening], ["Konuşma", speaking], ["Yazma", writing], ["Cümle kurma", sentences]];
   let leave = null;
   const tabs = h("div", { class: "tabs" }, pages.map(([name, draw], i) => h("button", { class: i === 0 ? "on" : "", onclick: (e) => {
     tabs.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === e.currentTarget));
